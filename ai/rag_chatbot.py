@@ -17,23 +17,17 @@ from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_huggingface import HuggingFaceEmbeddings
 from langchain_community.vectorstores import FAISS
 
-
-# ---------------------------------------------------------------
 # CONFIGURATION
-# ---------------------------------------------------------------
 
 DOCUMENT_PATH   = "neurallearn.txt"
 EMBEDDING_MODEL = "sentence-transformers/all-MiniLM-L6-v2"
 LLM_MODEL       = "llama-3.1-8b-instant"
 CHUNK_SIZE      = 500
 CHUNK_OVERLAP   = 50
-RETRIEVER_K     = 4          # how many chunks to retrieve
-MAX_HISTORY     = 10         # max messages to keep in memory (5 exchanges)
+RETRIEVER_K     = 4          
+MAX_HISTORY     = 10        
 
-
-# ---------------------------------------------------------------
 # LOAD & PROCESS DOCUMENT
-# ---------------------------------------------------------------
 
 load_dotenv()
 
