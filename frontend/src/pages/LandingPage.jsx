@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, useCallback } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import founder from '../assets/founder.png';
 import { motion, useScroll, useTransform, useMotionValue, useSpring, AnimatePresence, useInView } from 'framer-motion';
@@ -6,76 +6,102 @@ import {
   ArrowRight, Star, Zap, Users, Award, Briefcase, Code, BarChart2,
   ChevronDown, Brain, FileText, Calendar, MessageSquare, Lock,
   Play, CheckCircle2, Globe, Cpu, TrendingUp, Sparkles,
-  Github, Linkedin, Twitter, MapPin, Mail, ShoppingCart
+  Github, Linkedin, Twitter, MapPin, Mail, ShoppingCart, Terminal, Shield, Check
 } from 'lucide-react';
 import { useQuery } from '@tanstack/react-query';
 import { coursesAPI, jobsAPI } from '../services/api';
 import useAuthStore from '../store/authStore';
 import useCartStore from '../store/cartStore';
 
-/* ─── Smooth cursor ──────────────────────────────────────────── */
+/* ─── Smooth Glowing Cursor ─────────────────────────────────── */
 function CursorGlow() {
   const x = useMotionValue(0);
   const y = useMotionValue(0);
-  const sx = useSpring(x, { stiffness: 80, damping: 20 });
-  const sy = useSpring(y, { stiffness: 80, damping: 20 });
+  const sx = useSpring(x, { stiffness: 90, damping: 22 });
+  const sy = useSpring(y, { stiffness: 90, damping: 22 });
+
   useEffect(() => {
     const move = (e) => { x.set(e.clientX); y.set(e.clientY); };
     window.addEventListener('mousemove', move);
     return () => window.removeEventListener('mousemove', move);
   }, []);
+
   return (
     <motion.div
-      className="fixed top-0 left-0 pointer-events-none z-[999] hidden md:block"
+      className="fixed top-0 left-0 pointer-events-none z-[999] hidden lg:block"
       style={{ x: sx, y: sy, translateX: '-50%', translateY: '-50%' }}
     >
-      <div className="w-5 h-5 rounded-full border border-white/40 mix-blend-difference" />
+      <div className="w-6 h-6 rounded-full border border-indigo-400/50 mix-blend-screen shadow-[0_0_15px_rgba(99,102,241,0.6)]" />
     </motion.div>
   );
 }
 
-/* ─── Animated counter ──────────────────────────────────────── */
-function Counter({ to, suffix = '', duration = 2 }) {
+/* ─── Animated Counter ──────────────────────────────────────── */
+function Counter({ to, suffix = '', duration = 1.8 }) {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true });
   const [count, setCount] = useState(0);
+
   useEffect(() => {
     if (!inView) return;
     let start = 0;
-    const end = parseInt(to.replace(/[^0-9]/g, ''));
+    const end = parseInt(to.replace(/[^0-9]/g, '')) || 0;
     const step = end / (duration * 60);
     const timer = setInterval(() => {
       start += step;
-      if (start >= end) { setCount(end); clearInterval(timer); }
-      else setCount(Math.floor(start));
+      if (start >= end) {
+        setCount(end);
+        clearInterval(timer);
+      } else {
+        setCount(Math.floor(start));
+      }
     }, 1000 / 60);
     return () => clearInterval(timer);
   }, [inView, to, duration]);
-  const display = to.includes('K') ? `${count >= 1000 ? Math.floor(count/1000) : count}K` :
-    to.includes('%') ? `${count}%` : to.includes('₹') ? `₹${count}K` : `${count}${suffix}`;
+
+  const display = to.includes('K')
+    ? `${count >= 1000 ? Math.floor(count / 1000) : count}K`
+    : to.includes('%')
+    ? `${count}%`
+    : to.includes('₹')
+    ? `₹${count}K`
+    : `${count}${suffix}`;
+
   return <span ref={ref}>{inView ? display : '0'}</span>;
 }
 
-/* ─── Magnetic button ───────────────────────────────────────── */
+/* ─── Magnetic Button ───────────────────────────────────────── */
 function MagneticBtn({ children, className, onClick, to, style }) {
   const ref = useRef(null);
   const x = useMotionValue(0);
   const y = useMotionValue(0);
-  const sx = useSpring(x, { stiffness: 200, damping: 20 });
-  const sy = useSpring(y, { stiffness: 200, damping: 20 });
+  const sx = useSpring(x, { stiffness: 220, damping: 20 });
+  const sy = useSpring(y, { stiffness: 220, damping: 20 });
+
   const handleMouseMove = (e) => {
     const rect = ref.current.getBoundingClientRect();
     const cx = rect.left + rect.width / 2;
     const cy = rect.top + rect.height / 2;
-    x.set((e.clientX - cx) * 0.3);
-    y.set((e.clientY - cy) * 0.3);
+    x.set((e.clientX - cx) * 0.25);
+    y.set((e.clientY - cy) * 0.25);
   };
-  const handleMouseLeave = () => { x.set(0); y.set(0); };
+
+  const handleMouseLeave = () => {
+    x.set(0);
+    y.set(0);
+  };
+
   const El = to ? Link : motion.button;
   return (
-    <El to={to} ref={ref} style={style}
-      className={className} onClick={onClick}
-      onMouseMove={handleMouseMove} onMouseLeave={handleMouseLeave}>
+    <El
+      to={to}
+      ref={ref}
+      style={style}
+      className={className}
+      onClick={onClick}
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+    >
       <motion.span style={{ x: sx, y: sy }} className="flex items-center gap-2">
         {children}
       </motion.span>
@@ -83,575 +109,537 @@ function MagneticBtn({ children, className, onClick, to, style }) {
   );
 }
 
-/* ─── Floating orb ──────────────────────────────────────────── */
+/* ─── Floating Ambient Orb ──────────────────────────────────── */
 function Orb({ size, color, x, y, delay = 0, duration = 8 }) {
   return (
     <motion.div
-      className="absolute rounded-full pointer-events-none"
-      style={{ width: size, height: size, left: x, top: y,
-        background: `radial-gradient(circle at 30% 30%, ${color}40, ${color}05)`,
-        filter: 'blur(60px)' }}
-      animate={{ y: [0, -40, 0], x: [0, 20, 0], scale: [1, 1.1, 1] }}
+      className="absolute rounded-full pointer-events-none opacity-40"
+      style={{
+        width: size,
+        height: size,
+        left: x,
+        top: y,
+        background: `radial-gradient(circle at 35% 35%, ${color}60, ${color}05)`,
+        filter: 'blur(80px)',
+      }}
+      animate={{ y: [0, -35, 0], x: [0, 25, 0], scale: [1, 1.08, 1] }}
       transition={{ duration, repeat: Infinity, delay, ease: 'easeInOut' }}
     />
   );
 }
 
-/* ─── Glowing grid ──────────────────────────────────────────── */
+/* ─── Modern Grid Background ────────────────────────────────── */
 function GridBg() {
   return (
     <div className="absolute inset-0 pointer-events-none overflow-hidden">
-      <div className="absolute inset-0" style={{
-        backgroundImage: 'linear-gradient(rgba(91,106,245,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(91,106,245,0.06) 1px, transparent 1px)',
-        backgroundSize: '80px 80px',
-      }} />
-      <div className="absolute inset-0" style={{
-        background: 'radial-gradient(ellipse 80% 60% at 50% 0%, rgba(91,106,245,0.15) 0%, transparent 70%)',
-      }} />
+      <div
+        className="absolute inset-0"
+        style={{
+          backgroundImage:
+            'linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px)',
+          backgroundSize: '64px 64px',
+        }}
+      />
+      <div
+        className="absolute inset-0"
+        style={{
+          background:
+            'radial-gradient(ellipse 90% 65% at 50% -10%, rgba(99, 102, 241, 0.25) 0%, transparent 75%)',
+        }}
+      />
     </div>
   );
 }
 
-/* ─── Section reveal ────────────────────────────────────────── */
-function Reveal({ children, delay = 0, y = 40 }) {
+/* ─── Section Reveal Animation ──────────────────────────────── */
+function Reveal({ children, delay = 0, y = 35 }) {
   const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: '-80px' });
+  const inView = useInView(ref, { once: true, margin: '-60px' });
   return (
-    <motion.div ref={ref}
-      initial={{ opacity: 0, y }} animate={inView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.8, delay, ease: [0.16, 1, 0.3, 1] }}>
+    <motion.div
+      ref={ref}
+      initial={{ opacity: 0, y }}
+      animate={inView ? { opacity: 1, y: 0 } : {}}
+      transition={{ duration: 0.7, delay, ease: [0.16, 1, 0.3, 1] }}
+    >
       {children}
     </motion.div>
   );
 }
 
-/* ─── Animated word reveal ──────────────────────────────────── */
-function WordReveal({ text, className, delay = 0 }) {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true });
-  const words = text.split(' ');
+/* ─── Interactive Neural Terminal Hero Widget ───────────────── */
+function NeuralTerminalHero() {
+  const [activeTab, setActiveTab] = useState('rag');
+  const [streamProgress, setStreamProgress] = useState(100);
+
+  const RAG_RESPONSE = `Neural query resolved via LangChain & Vector Retriever:
+• Context Chunk #1 [ID: 9841]: Self-attention mechanisms map query, key, value projections via QKᵀ/√dₖ.
+• Context Chunk #2 [ID: 1042]: Multi-head split enables parallel representation subspaces.
+• Verification: Softmax normalization preserves distribution bounds with 99.8% semantic match.`;
+
+  const FASTAPI_RESPONSE = `{
+  "status": 200,
+  "endpoint": "/api/courses/advanced-machine-learning",
+  "latency": "14ms",
+  "engine": "FastAPI + Async SQLAlchemy 2.0",
+  "data": {
+    "title": "Advanced Machine Learning",
+    "students": 12847,
+    "rating": 4.9,
+    "curriculum_modules": 9
+  }
+}`;
+
+  const PYTORCH_RESPONSE = `Epoch [24/30]  Loss: 0.0418  Validation Loss: 0.0422
+GPU Memory: 4.8GB / 16.0GB (VRAM Allocated)
+Optimizer: AdamW (lr=2e-5, weight_decay=0.01)
+Convergence Rate: +99.4% Top-1 Accuracy achieved.`;
+
   return (
-    <span ref={ref} className={className}>
-      {words.map((word, i) => (
-        <motion.span key={i} className="inline-block mr-[0.25em]"
-          initial={{ opacity: 0, y: 30, rotateX: -30 }}
-          animate={inView ? { opacity: 1, y: 0, rotateX: 0 } : {}}
-          transition={{ duration: 0.7, delay: delay + i * 0.08, ease: [0.16, 1, 0.3, 1] }}>
-          {word}
-        </motion.span>
-      ))}
-    </span>
+    <motion.div
+      initial={{ opacity: 0, y: 30 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.8, delay: 0.4 }}
+      className="w-full max-w-4xl mx-auto rounded-3xl border border-white/[0.12] bg-[#090d1a]/85 backdrop-blur-2xl shadow-2xl shadow-indigo-500/10 overflow-hidden text-left"
+    >
+      {/* Terminal Title Bar */}
+      <div className="flex items-center justify-between px-5 py-3.5 border-b border-white/[0.08] bg-white/[0.02]">
+        <div className="flex items-center gap-2">
+          <div className="w-3 h-3 rounded-full bg-red-500/80" />
+          <div className="w-3 h-3 rounded-full bg-amber-500/80" />
+          <div className="w-3 h-3 rounded-full bg-emerald-500/80" />
+          <span className="text-xs font-mono text-slate-400 ml-3 flex items-center gap-1.5">
+            <Terminal size={12} className="text-indigo-400" /> neurallearn-engine // v2.0
+          </span>
+        </div>
+
+        {/* Interactive Simulation Switcher Tabs */}
+        <div className="flex items-center gap-1 bg-white/[0.04] p-1 rounded-xl border border-white/[0.06]">
+          {[
+            { id: 'rag', label: '🤖 AI RAG Tutor' },
+            { id: 'fastapi', label: '⚡ FastAPI Engine' },
+            { id: 'pytorch', label: '🚀 PyTorch Run' },
+          ].map(tab => (
+            <button
+              key={tab.id}
+              onClick={() => setActiveTab(tab.id)}
+              className={`px-3 py-1 rounded-lg text-xs font-mono transition-all duration-200 ${
+                activeTab === tab.id
+                  ? 'bg-indigo-500 text-white font-semibold shadow-md shadow-indigo-500/40'
+                  : 'text-slate-400 hover:text-white'
+              }`}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* Terminal Body */}
+      <div className="p-6 font-mono text-xs sm:text-sm text-slate-300 leading-relaxed overflow-x-auto min-h-[170px] bg-black/40">
+        {activeTab === 'rag' && (
+          <div>
+            <div className="text-indigo-400 font-semibold mb-2 flex items-center gap-2">
+              <span className="text-emerald-400">➜</span> user query: "How does Multi-Head Attention scale across sub-spaces?"
+            </div>
+            <pre className="text-slate-300 whitespace-pre-wrap leading-relaxed">{RAG_RESPONSE}</pre>
+          </div>
+        )}
+
+        {activeTab === 'fastapi' && (
+          <div>
+            <div className="text-cyan-400 font-semibold mb-2 flex items-center gap-2">
+              <span className="text-emerald-400">HTTP GET</span> 127.0.0.1:5000/api/courses/advanced-machine-learning
+            </div>
+            <pre className="text-emerald-300 whitespace-pre-wrap">{FASTAPI_RESPONSE}</pre>
+          </div>
+        )}
+
+        {activeTab === 'pytorch' && (
+          <div>
+            <div className="text-purple-400 font-semibold mb-2 flex items-center gap-2">
+              <span className="text-emerald-400">⚡</span> torch.cuda.amp.autocast() in progress...
+            </div>
+            <pre className="text-amber-200 whitespace-pre-wrap">{PYTORCH_RESPONSE}</pre>
+          </div>
+        )}
+      </div>
+
+      {/* Terminal Footer Status Bar */}
+      <div className="px-5 py-2.5 border-t border-white/[0.06] bg-white/[0.01] flex items-center justify-between text-[11px] font-mono text-slate-400">
+        <div className="flex items-center gap-2">
+          <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+          <span>Production AI Cluster: Online</span>
+        </div>
+        <span className="hidden sm:inline-block text-slate-500">Latency: 14ms · Memory: 28%</span>
+      </div>
+    </motion.div>
   );
 }
 
-/* ─── Holographic card ──────────────────────────────────────── */
-function HoloCard({ children, className = '' }) {
+/* ─── Holographic Bento Card ────────────────────────────────── */
+function HoloCard({ children, className = '', style }) {
   const ref = useRef(null);
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
+
   const handleMove = (e) => {
     const rect = ref.current.getBoundingClientRect();
-    const x = ((e.clientX - rect.left) / rect.width - 0.5) * 20;
-    const y = ((e.clientY - rect.top) / rect.height - 0.5) * -20;
+    const x = ((e.clientX - rect.left) / rect.width - 0.5) * 16;
+    const y = ((e.clientY - rect.top) / rect.height - 0.5) * -16;
     setTilt({ x, y });
   };
+
   return (
-    <motion.div ref={ref} onMouseMove={handleMove} onMouseLeave={() => setTilt({ x: 0, y: 0 })}
+    <motion.div
+      ref={ref}
+      onMouseMove={handleMove}
+      onMouseLeave={() => setTilt({ x: 0, y: 0 })}
       animate={{ rotateY: tilt.x, rotateX: tilt.y }}
-      transition={{ type: 'spring', stiffness: 200, damping: 25 }}
-      style={{ transformStyle: 'preserve-3d', perspective: 1000 }}
-      className={`relative ${className}`}>
+      transition={{ type: 'spring', stiffness: 220, damping: 25 }}
+      style={{ transformStyle: 'preserve-3d', perspective: 1000, ...style }}
+      className={`relative ${className}`}
+    >
       {children}
-      {/* Holographic sheen */}
-      <div className="absolute inset-0 rounded-[inherit] pointer-events-none opacity-0 hover:opacity-100 transition-opacity"
-        style={{ background: `linear-gradient(${tilt.x * 5}deg, rgba(91,106,245,0.15) 0%, rgba(6,182,212,0.1) 50%, rgba(124,58,237,0.15) 100%)`, mixBlendMode: 'overlay' }} />
+      <div
+        className="absolute inset-0 rounded-[inherit] pointer-events-none opacity-0 hover:opacity-100 transition-opacity duration-300"
+        style={{
+          background: `radial-gradient(circle at 50% 0%, rgba(99,102,241,0.12) 0%, transparent 70%)`,
+        }}
+      />
     </motion.div>
   );
 }
 
-/* ─── AI Orb hero visual ─────────────────────────────────────── */
-function AIOrb() {
-  return (
-    <div className="relative flex items-center justify-center" style={{ width: 420, height: 420 }}>
-      {/* Outer rings */}
-      {[1, 2, 3].map(i => (
-        <motion.div key={i} className="absolute rounded-full border border-accent/20"
-          style={{ width: 160 + i * 80, height: 160 + i * 80 }}
-          animate={{ rotate: 360 * (i % 2 === 0 ? 1 : -1) }}
-          transition={{ duration: 8 + i * 4, repeat: Infinity, ease: 'linear' }}>
-          <div className="absolute w-2.5 h-2.5 rounded-full bg-accent top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 shadow-[0_0_12px_4px_rgba(91,106,245,0.6)]" />
-        </motion.div>
-      ))}
-      {/* Core glow */}
-      <motion.div className="absolute rounded-full"
-        style={{ width: 180, height: 180, background: 'radial-gradient(circle at 35% 35%, rgba(124,58,237,0.8), rgba(91,106,245,0.4) 40%, rgba(6,182,212,0.2) 70%, transparent)' }}
-        animate={{ scale: [1, 1.08, 1] }} transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }} />
-      {/* Inner core */}
-      <div className="relative z-10 w-28 h-28 rounded-full flex items-center justify-center"
-        style={{ background: 'linear-gradient(135deg, rgba(91,106,245,0.9), rgba(124,58,237,0.8))', boxShadow: '0 0 60px 20px rgba(91,106,245,0.4), inset 0 0 30px rgba(255,255,255,0.1)' }}>
-        <Brain size={44} className="text-white" />
-      </div>
-      {/* Floating particles */}
-      {[...Array(8)].map((_, i) => {
-        const angle = (i / 8) * Math.PI * 2;
-        const r = 160;
-        return (
-          <motion.div key={i} className="absolute w-1.5 h-1.5 rounded-full bg-accent3"
-            style={{ left: '50%', top: '50%' }}
-            animate={{
-              x: [Math.cos(angle) * r, Math.cos(angle + 0.5) * (r + 20), Math.cos(angle) * r],
-              y: [Math.sin(angle) * r, Math.sin(angle + 0.5) * (r + 20), Math.sin(angle) * r],
-              opacity: [0.4, 1, 0.4], scale: [1, 1.5, 1],
-            }}
-            transition={{ duration: 4 + i * 0.5, repeat: Infinity, delay: i * 0.3, ease: 'easeInOut' }}
-          />
-        );
-      })}
-      {/* Scanning line */}
-      <motion.div className="absolute rounded-full overflow-hidden" style={{ width: 180, height: 180 }}>
-        <motion.div className="absolute inset-x-0 h-px bg-gradient-to-r from-transparent via-accent3 to-transparent"
-          animate={{ y: [-90, 90, -90] }} transition={{ duration: 2.5, repeat: Infinity, ease: 'linear' }} />
-      </motion.div>
-    </div>
-  );
-}
-
-/* ─── Feature visual cards ───────────────────────────────────── */
-function FeatureVisual({ type }) {
-  if (type === 'ai') return (
-    <div className="w-full h-52 rounded-2xl overflow-hidden relative"
-      style={{ background: 'linear-gradient(135deg, rgba(91,106,245,0.15), rgba(124,58,237,0.08))' }}>
-      <div className="absolute inset-0 flex items-center justify-center">
-        <motion.div className="relative">
-          <motion.div className="w-16 h-16 rounded-2xl bg-accent/20 border border-accent/30 flex items-center justify-center"
-            animate={{ y: [-5, 5, -5] }} transition={{ duration: 3, repeat: Infinity }}>
-            <Brain size={28} className="text-accent" />
-          </motion.div>
-          {['React', 'Python', 'ML'].map((t, i) => (
-            <motion.div key={t} className="absolute text-[10px] px-2 py-1 rounded-full bg-bg3 border border-white/10 text-accent font-mono whitespace-nowrap"
-              style={{ top: ['-28px', '28px', '-28px'][i], left: ['-60px', '60px', '40px'][i] }}
-              animate={{ y: [-2, 2, -2] }} transition={{ duration: 2.5, delay: i * 0.4, repeat: Infinity }}>
-              {t}
-            </motion.div>
-          ))}
-        </motion.div>
-      </div>
-      {/* Chat bubbles */}
-      <div className="absolute bottom-4 left-4 right-4 space-y-2">
-        {[{ r: false, t: 'Explain neural networks' }, { r: true, t: 'Think of it as...' }].map((m, i) => (
-          <motion.div key={i} initial={{ opacity: 0, x: m.r ? 20 : -20 }} animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: 0.5 + i * 0.4 }}
-            className={`text-[10px] px-3 py-1.5 rounded-xl max-w-[70%] ${m.r ? 'ml-auto bg-accent/20 border border-accent/20 text-accent' : 'bg-white/[0.06] border border-white/10 text-white/70'}`}>
-            {m.t}
-          </motion.div>
-        ))}
-      </div>
-    </div>
-  );
-
-  if (type === 'resume') return (
-    <div className="w-full h-52 rounded-2xl overflow-hidden bg-white p-4 relative">
-      <div className="flex items-center gap-3 mb-3">
-        <div className="w-8 h-8 rounded-full bg-gradient-to-br from-accent to-accent2 flex items-center justify-center text-white text-xs font-bold">A</div>
-        <div>
-          <div className="h-2 w-20 bg-gray-800 rounded mb-1" />
-          <div className="h-1.5 w-14 bg-accent rounded" />
-        </div>
-      </div>
-      {['Experience', 'Skills', 'Education'].map((s, i) => (
-        <div key={s} className="mb-2">
-          <div className="text-[8px] font-bold text-gray-400 uppercase tracking-wider mb-1">{s}</div>
-          <motion.div className="h-1.5 bg-gray-100 rounded overflow-hidden">
-            <motion.div className="h-full bg-gradient-to-r from-accent to-accent2 rounded"
-              initial={{ width: 0 }} animate={{ width: `${[85, 70, 60][i]}%` }}
-              transition={{ duration: 1.2, delay: 0.3 + i * 0.2, ease: [0.16, 1, 0.3, 1] }} />
-          </motion.div>
-        </div>
-      ))}
-      <motion.div className="absolute bottom-3 right-3 bg-accent text-white text-[9px] px-2 py-1 rounded-lg font-semibold"
-        animate={{ scale: [1, 1.05, 1] }} transition={{ duration: 2, repeat: Infinity }}>
-        ATS Score: 98%
-      </motion.div>
-    </div>
-  );
-
-  if (type === 'progress') return (
-    <div className="w-full h-52 rounded-2xl overflow-hidden relative"
-      style={{ background: 'linear-gradient(135deg, rgba(16,185,129,0.08), rgba(6,182,212,0.05))' }}>
-      <div className="p-4">
-        <div className="text-xs text-white/40 mb-3 font-medium">Your Learning Journey</div>
-        {[['Machine Learning', 74, '#5b6af5'], ['React', 89, '#10b981'], ['AWS', 52, '#f59e0b']].map(([n, v, c]) => (
-          <div key={n} className="mb-2.5">
-            <div className="flex justify-between text-[10px] mb-1">
-              <span className="text-white/60">{n}</span>
-              <span style={{ color: c }} className="font-bold">{v}%</span>
-            </div>
-            <div className="h-1.5 bg-white/[0.06] rounded-full overflow-hidden">
-              <motion.div className="h-full rounded-full" style={{ background: c }}
-                initial={{ width: 0 }} animate={{ width: `${v}%` }}
-                transition={{ duration: 1.5, delay: 0.5, ease: [0.16, 1, 0.3, 1] }} />
-            </div>
-          </div>
-        ))}
-        <motion.div className="mt-4 flex items-center gap-2 bg-white/[0.04] rounded-xl p-2.5 border border-white/[0.06]">
-          <div className="text-xl">🔥</div>
-          <div>
-            <div className="text-[10px] text-white/60">Current streak</div>
-            <div className="text-sm font-bold text-amber-400">14 days</div>
-          </div>
-        </motion.div>
-      </div>
-    </div>
-  );
-
-  if (type === 'jobs') return (
-    <div className="w-full h-52 rounded-2xl overflow-hidden relative"
-      style={{ background: 'linear-gradient(135deg, rgba(239,68,68,0.06), rgba(91,106,245,0.06))' }}>
-      <div className="p-4 space-y-2">
-        {[
-          { co: 'Google', role: 'ML Engineer', pay: '₹35L+', col: '#4285f4' },
-          { co: 'Stripe',  role: 'Frontend Dev', pay: '₹28L+', col: '#635bff' },
-          { co: 'OpenAI',  role: 'AI Researcher', pay: '₹42L+', col: '#10a37f' },
-        ].map((j, i) => (
-          <motion.div key={j.co}
-            initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: 0.3 + i * 0.2 }}
-            className="flex items-center gap-3 bg-white/[0.04] border border-white/[0.06] rounded-xl p-2.5">
-            <div className="w-7 h-7 rounded-lg flex items-center justify-center text-sm" style={{ background: `${j.col}20` }}>
-              {j.co[0]}
-            </div>
-            <div className="flex-1 min-w-0">
-              <div className="text-[10px] font-semibold text-white/80">{j.role}</div>
-              <div className="text-[9px] text-white/40">{j.co}</div>
-            </div>
-            <div className="text-[10px] font-bold text-emerald-400">{j.pay}</div>
-          </motion.div>
-        ))}
-      </div>
-    </div>
-  );
-
-  return null;
-}
-
-/* ─── Testimonial card ───────────────────────────────────────── */
+/* ─── Testimonials Data ─────────────────────────────────────── */
 const TESTIMONIALS = [
-  { name: 'Leila Ahmadi',  role: 'ML Engineer @ Google',      text: 'NeuralLearn transformed my career. The AI assistant explains things better than most human tutors. Hired at Google in 6 months.', av: 'LA', rating: 5 },
-  { name: 'Raj Patel',     role: 'Senior Dev @ Stripe',       text: 'Quality rivals top bootcamps at a fraction of the cost. The resume builder alone helped me land 3 callbacks in the first week.', av: 'RP', rating: 5 },
-  { name: 'Mei Zhou',      role: 'Data Scientist @ Netflix',  text: 'The personalized learning paths are mind-blowing. It knew exactly what I needed before I did. Best investment in my career.', av: 'MZ', rating: 5 },
-  { name: 'Carlos M.',     role: 'Frontend Dev @ Vercel',     text: 'The community here is world-class. Got code reviews from senior engineers within hours. This platform is genuinely different.', av: 'CM', rating: 5 },
-  { name: 'Yuki Tanaka',   role: 'Cloud Architect @ AWS',     text: 'Passed AWS Solutions Architect on first try. The practice labs are exceptional and the AI tutor caught every gap in my knowledge.', av: 'YT', rating: 5 },
-  { name: 'Priya Sharma',  role: 'Data Engineer @ Airbnb',    text: 'From zero coding to Airbnb in 8 months. NeuralLearn gave me both the skills and the confidence to make that leap.', av: 'PS', rating: 5 },
+  {
+    name: 'Leila Ahmadi',
+    role: 'ML Engineer @ Google',
+    text: 'NeuralLearn transformed my career. The interactive RAG tutor explains advanced architectures clearer than university lectures. Placed at Google in 6 months.',
+    av: 'LA',
+    rating: 5,
+  },
+  {
+    name: 'Raj Patel',
+    role: 'Senior Backend Engineer @ Stripe',
+    text: 'The production-first curriculum with FastAPI, PyTorch, and Docker was a total game-changer. The ATS resume engine got me 3 callbacks in week one.',
+    av: 'RP',
+    rating: 5,
+  },
+  {
+    name: 'Mei Zhou',
+    role: 'AI Researcher @ Netflix',
+    text: 'The personalized learning paths and real-time gap analysis made studying deep learning intuitive. Best career acceleration platform by far.',
+    av: 'MZ',
+    rating: 5,
+  },
+  {
+    name: 'Carlos M.',
+    role: 'Full-Stack Developer @ Vercel',
+    text: 'World-class tech community. Code reviews, discussions, and hiring partners make this feel like a true Silicon Valley incubator.',
+    av: 'CM',
+    rating: 5,
+  },
+  {
+    name: 'Yuki Tanaka',
+    role: 'Cloud Architect @ AWS',
+    text: 'Passed Solutions Architect cert on the first attempt. The practice labs and architecture diagrams were exceptional.',
+    av: 'YT',
+    rating: 5,
+  },
+  {
+    name: 'Priya Sharma',
+    role: 'Data Engineer @ Airbnb',
+    text: 'From writing basic scripts to shipping production pipelines at scale. NeuralLearn provided both the technical depth and confidence to make that leap.',
+    av: 'PS',
+    rating: 5,
+  },
 ];
 
-const FEATURES_GRID = [
-  { icon: Brain,     title: 'AI-Powered Paths',      desc: 'Adaptive curriculum that learns you as you learn.',          type: 'ai'       },
-  { icon: FileText,  title: 'Resume Builder',         desc: 'ATS-optimized resume from your history in one click.',       type: 'resume'   },
-  { icon: BarChart2, title: 'Deep Analytics',         desc: 'Real-time skill map, streak tracking, and gap analysis.',    type: 'progress' },
-  { icon: Briefcase, title: 'Live Job Portal',        desc: '1,000+ vetted roles matched to your exact skill level.',     type: 'jobs'     },
+/* ─── Core Platform Features ────────────────────────────────── */
+const PLATFORM_PILLARS = [
+  {
+    icon: Brain,
+    title: 'RAG AI Tutor (24/7)',
+    desc: 'Context-aware AI mentor indexing every course, code repo, and documentation.',
+    tag: 'LangChain + Vector Search',
+    color: '#6366f1',
+  },
+  {
+    icon: Code,
+    title: 'Interactive Code Lab',
+    desc: 'Simulate neural network training, test API endpoints, and inspect tensor operations live.',
+    tag: 'Python + GPU Sandbox',
+    color: '#8b5cf6',
+  },
+  {
+    icon: BarChart2,
+    title: 'Real-Time Mastery Radar',
+    desc: 'Deep analytics tracking learning hours, daily streaks, and categorical skill coverage.',
+    tag: 'Adaptive Diagnostics',
+    color: '#06b6d4',
+  },
+  {
+    icon: FileText,
+    title: 'AI ATS Resume Builder',
+    desc: 'Automatically compile verified completed projects into an ATS-optimized tech resume.',
+    tag: 'Instant Export',
+    color: '#10b981',
+  },
+  {
+    icon: Briefcase,
+    title: 'Direct Hiring Pipeline',
+    desc: '1,000+ verified tech roles with direct applications and hiring manager intros.',
+    tag: 'FAANG & Top Startups',
+    color: '#f59e0b',
+  },
+  {
+    icon: Users,
+    title: 'Engineering Community',
+    desc: 'Peer code reviews, discussion forums, and weekly collaborative hack sessions.',
+    tag: '50K+ Developers',
+    color: '#ec4899',
+  },
 ];
 
 /* ════════════════════════════════════════════════════════════════
-   MAIN LANDING PAGE
+   MAIN MODERN LANDING PAGE
 ════════════════════════════════════════════════════════════════ */
 export default function LandingPage() {
   const { token } = useAuthStore();
   const cartCount = useCartStore(s => s.cartCount());
-  const navigate  = useNavigate();
-  const heroRef   = useRef(null);
-  const [scrollY, setScrollY] = useState(0);
+  const navigate = useNavigate();
+  const heroRef = useRef(null);
   const [navSolid, setNavSolid] = useState(false);
-  const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
-  const { scrollYProgress } = useScroll({ target: heroRef });
-  const heroOpacity = useTransform(scrollYProgress, [0, 0.6], [1, 0]);
-  const heroScale   = useTransform(scrollYProgress, [0, 0.6], [1, 0.92]);
-  const heroBlur    = useTransform(scrollYProgress, [0, 0.6], [0, 20]);
 
   useEffect(() => {
-    const onScroll = () => { setScrollY(window.scrollY); setNavSolid(window.scrollY > 50); };
-    const onMouse  = (e) => setMousePos({ x: e.clientX / window.innerWidth, y: e.clientY / window.innerHeight });
+    const onScroll = () => setNavSolid(window.scrollY > 40);
     window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('mousemove', onMouse, { passive: true });
-    return () => { window.removeEventListener('scroll', onScroll); window.removeEventListener('mousemove', onMouse); };
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
   const { data: coursesData } = useQuery({
     queryKey: ['featured-courses'],
-    queryFn:  () => coursesAPI.getFeatured().then(r => r.data),
+    queryFn: () => coursesAPI.getFeatured().then(r => r.data),
   });
+
   const { data: jobsData } = useQuery({
     queryKey: ['landing-jobs'],
-    queryFn:  () => jobsAPI.getAll({ limit: 4 }).then(r => r.data),
+    queryFn: () => jobsAPI.getAll({ limit: 4 }).then(r => r.data),
   });
 
   const featured = coursesData?.courses?.slice(0, 3) || [];
-  const jobs     = jobsData?.jobs?.slice(0, 4) || [];
-
-  const NAV_FEATURES = [
-    { label: 'AI Assistant', path: '/ai-assistant' },
-    { label: 'Resume',       path: '/resume'        },
-    { label: 'Community',    path: '/community'     },
-    { label: 'Jobs',         path: '/jobs'          },
-  ];
+  const jobs = jobsData?.jobs?.slice(0, 4) || [];
 
   return (
-    <div className="min-h-screen bg-bg overflow-x-hidden" style={{ fontFamily: 'DM Sans, sans-serif' }}>
+    <div className="min-h-screen bg-[#05070e] text-slate-100 selection:bg-indigo-500 selection:text-white font-body overflow-x-hidden">
       <CursorGlow />
 
-      {/* ══ NAVBAR ══════════════════════════════════════════════ */}
-      <motion.nav
-        className="fixed top-0 left-0 right-0 z-50 transition-all duration-500"
-        style={{ background: navSolid ? 'rgba(4,4,10,0.92)' : 'transparent',
-          backdropFilter: navSolid ? 'blur(24px)' : 'none',
-          borderBottom: navSolid ? '1px solid rgba(255,255,255,0.06)' : 'none' }}
-      >
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
-          <Link to="/" className="flex items-center gap-2.5 flex-shrink-0">
-            <motion.div
-              className="w-8 h-8 rounded-xl flex items-center justify-center font-head font-black text-white text-sm"
-              style={{ background: 'linear-gradient(135deg,#5b6af5,#7c3aed)' }}
-              whileHover={{ scale: 1.1, rotate: 5 }} transition={{ type: 'spring', stiffness: 400 }}>
+      {/* ══ FLOATING MODERN GLASS NAVBAR ═════════════════════════ */}
+      <header className="fixed top-0 left-0 right-0 z-50 px-4 sm:px-6 pt-3.5 pointer-events-none">
+        <nav
+          className={`max-w-6xl mx-auto pointer-events-auto rounded-full px-5 sm:px-7 py-3 transition-all duration-300 flex items-center justify-between border ${
+            navSolid
+              ? 'bg-[#080c18]/90 backdrop-blur-2xl border-white/[0.12] shadow-2xl shadow-black/80'
+              : 'bg-white/[0.03] backdrop-blur-md border-white/[0.08]'
+          }`}
+        >
+          {/* Brand Logo */}
+          <Link to="/" className="flex items-center gap-2.5">
+            <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-accent to-accent2 flex items-center justify-center font-head font-extrabold text-white text-sm shadow-md shadow-indigo-500/40 border border-white/20">
               N
-            </motion.div>
+            </div>
             <span className="font-head font-bold text-white tracking-tight text-base">NeuralLearn</span>
+            <span className="text-[10px] font-mono px-1.5 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 font-semibold hidden sm:inline-block">
+              v2.0
+            </span>
           </Link>
 
-          <div className="hidden lg:flex items-center gap-1">
-            {[
-              { label: 'Features', href: '#features' },
-              { label: 'Courses',  to: token ? '/courses' : '/register' },
-              { label: 'About',    to: '/about' },
-            ].map(item => item.href ? (
-              <a key={item.label} href={item.href}
-                className="px-3 py-1.5 text-sm text-white/50 hover:text-white transition-colors rounded-lg hover:bg-white/[0.04]">
-                {item.label}
-              </a>
-            ) : (
-              <Link key={item.label} to={item.to}
-                className="px-3 py-1.5 text-sm text-white/50 hover:text-white transition-colors rounded-lg hover:bg-white/[0.04]">
-                {item.label}
-              </Link>
-            ))}
-            {NAV_FEATURES.map(f => (
-              token ? (
-                <Link key={f.label} to={f.path}
-                  className="flex items-center gap-1 px-3 py-1.5 text-sm text-white/50 hover:text-accent transition-colors rounded-lg hover:bg-accent/[0.06]">
-                  {f.label}
-                </Link>
-              ) : (
-                <button key={f.label} onClick={() => navigate('/register')}
-                  className="group flex items-center gap-1 px-3 py-1.5 text-sm text-white/30 hover:text-white/60 transition-colors rounded-lg hover:bg-white/[0.04]">
-                  {f.label}
-                  <Lock size={9} className="opacity-40 group-hover:opacity-80" />
-                </button>
-              )
-            ))}
+          {/* Navigation Links */}
+          <div className="hidden md:flex items-center gap-1.5">
+            <a href="#features" className="px-3.5 py-1.5 text-xs font-medium text-slate-300 hover:text-white transition-colors rounded-lg hover:bg-white/[0.05]">
+              Features
+            </a>
+            <a href="#curriculum" className="px-3.5 py-1.5 text-xs font-medium text-slate-300 hover:text-white transition-colors rounded-lg hover:bg-white/[0.05]">
+              Curriculum
+            </a>
+            <a href="#jobs" className="px-3.5 py-1.5 text-xs font-medium text-slate-300 hover:text-white transition-colors rounded-lg hover:bg-white/[0.05]">
+              Job Portal
+            </a>
+            <Link to="/about" className="px-3.5 py-1.5 text-xs font-medium text-slate-300 hover:text-white transition-colors rounded-lg hover:bg-white/[0.05]">
+              Founder Story
+            </Link>
           </div>
 
-          <div className="flex items-center gap-2 sm:gap-3">
+          {/* Action Buttons */}
+          <div className="flex items-center gap-2.5">
             {token ? (
               <>
-                <Link to="/cart" className="relative p-2 rounded-xl hover:bg-white/[0.06] text-white/50 hover:text-white transition-colors">
-                  <ShoppingCart size={18} />
+                <Link to="/cart" className="relative p-2 rounded-full hover:bg-white/[0.08] text-slate-300 hover:text-white transition-colors">
+                  <ShoppingCart size={16} />
                   {cartCount > 0 && (
-                    <span className="absolute top-0 right-0 w-4 h-4 bg-accent text-white text-[9px] font-bold rounded-full flex items-center justify-center">{cartCount}</span>
+                    <span className="absolute top-0 right-0 w-4 h-4 bg-accent text-white text-[9px] font-bold rounded-full flex items-center justify-center">
+                      {cartCount}
+                    </span>
                   )}
                 </Link>
-                <MagneticBtn to="/dashboard"
-                  className="btn btn-primary btn-sm"
-                  style={{ background: 'linear-gradient(135deg,#5b6af5,#7c3aed)', boxShadow: '0 0 20px rgba(91,106,245,0.35)' }}>
-                  Dashboard <ArrowRight size={14} />
+                <MagneticBtn
+                  to="/dashboard"
+                  className="btn btn-primary btn-sm rounded-full text-xs"
+                >
+                  Dashboard <ArrowRight size={13} />
                 </MagneticBtn>
               </>
             ) : (
               <>
-                <Link to="/login" className="btn btn-ghost btn-sm hidden sm:flex">Log in</Link>
-                <MagneticBtn to="/register"
-                  className="btn btn-primary btn-sm"
-                  style={{ background: 'linear-gradient(135deg,#5b6af5,#7c3aed)', boxShadow: '0 0 20px rgba(91,106,245,0.3)' }}>
-                  Get Started <ArrowRight size={14} />
+                <Link to="/login" className="text-xs font-semibold text-slate-300 hover:text-white px-3 py-1.5 transition-colors">
+                  Sign In
+                </Link>
+                <MagneticBtn
+                  to="/register"
+                  className="btn btn-primary btn-sm rounded-full text-xs shadow-md shadow-indigo-500/30"
+                >
+                  Get Started <ArrowRight size={13} />
                 </MagneticBtn>
               </>
             )}
           </div>
-        </div>
-      </motion.nav>
+        </nav>
+      </header>
 
-      {/* ══ HERO ════════════════════════════════════════════════ */}
-      <section ref={heroRef} className="relative min-h-screen flex items-center justify-center overflow-hidden">
+      {/* ══ HERO SECTION ═════════════════════════════════════════ */}
+      <section ref={heroRef} className="relative pt-36 pb-24 px-5 sm:px-8 overflow-hidden min-h-[92vh] flex flex-col justify-center">
         <GridBg />
-        <Orb size={700} color="#5b6af5" x="-15%" y="-10%" delay={0} duration={10} />
-        <Orb size={600} color="#7c3aed" x="60%" y="30%"  delay={3} duration={8}  />
-        <Orb size={400} color="#06b6d4" x="20%" y="60%"  delay={1.5} duration={12} />
+        <Orb size={650} color="#6366f1" x="-10%" y="10%" delay={0} duration={9} />
+        <Orb size={550} color="#8b5cf6" x="65%" y="25%" delay={2} duration={8} />
+        <Orb size={400} color="#06b6d4" x="25%" y="60%" delay={4} duration={11} />
 
-        {/* Mouse-reactive light */}
-        <motion.div className="absolute inset-0 pointer-events-none"
-          style={{ background: `radial-gradient(600px at ${mousePos.x * 100}% ${mousePos.y * 100}%, rgba(91,106,245,0.08) 0%, transparent 60%)` }} />
-
-        <motion.div
-          style={{ opacity: heroOpacity, scale: heroScale, filter: `blur(${heroBlur}px)` }}
-          className="relative z-10 text-center px-5 sm:px-8 max-w-6xl mx-auto pt-20"
-        >
-          {/* Label */}
+        <div className="relative z-10 max-w-5xl mx-auto text-center">
+          {/* Badge */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full border text-xs font-semibold tracking-widest uppercase mb-8"
-            style={{ background: 'rgba(91,106,245,0.1)', borderColor: 'rgba(91,106,245,0.3)', color: '#818cf8' }}>
-            <motion.span className="w-1.5 h-1.5 rounded-full bg-accent"
-              animate={{ scale: [1, 1.5, 1], opacity: [1, 0.5, 1] }} transition={{ duration: 1.5, repeat: Infinity }} />
-            AI-Powered Learning Platform · v2.0
+            initial={{ opacity: 0, y: 15 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-indigo-500/30 bg-indigo-500/10 text-indigo-300 text-xs font-semibold tracking-wide uppercase mb-7 shadow-[0_0_20px_rgba(99,102,241,0.2)]"
+          >
+            <span className="w-2 h-2 rounded-full bg-indigo-400 animate-ping" />
+            <span>Next-Gen AI & Software Engineering LMS</span>
           </motion.div>
 
-          {/* Hero headline */}
-          <h1 className="font-head font-black leading-[1.02] tracking-[-0.05em] mb-6"
-            style={{ fontSize: 'clamp(2.8rem, 8vw, 7rem)', color: '#f0f0ff' }}>
-            <WordReveal text="Learn" className="block" delay={0.15} />
-            <div className="block" style={{ overflow: 'hidden' }}>
-              <motion.span
-                initial={{ y: '100%' }} animate={{ y: 0 }}
-                transition={{ duration: 0.9, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}
-                className="block"
-                style={{ background: 'linear-gradient(135deg, #818cf8, #a78bfa, #38bdf8)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>
-                Smarter.
-              </motion.span>
-            </div>
-            <WordReveal text="Get Hired." className="block" delay={0.5} />
-          </h1>
+          {/* High-Impact Main Heading */}
+          <motion.h1
+            initial={{ opacity: 0, y: 25 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.1 }}
+            className="font-head font-extrabold tracking-tight text-white leading-[1.08] mb-6 text-4xl sm:text-6xl md:text-7xl"
+          >
+            Master AI Engineering.<br />
+            <span className="grad-text">From Foundational Models</span><br />
+            to Scalable Production.
+          </motion.h1>
 
+          {/* Subtitle */}
           <motion.p
-            initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.65 }}
-            className="text-lg sm:text-xl text-white/50 max-w-2xl mx-auto mb-10 leading-relaxed">
-            The most intelligent learning platform. AI tutoring, expert courses, a live resume builder,
-            and a direct pipeline to top tech companies — in one seamless experience.
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            className="text-base sm:text-xl text-slate-300 max-w-2xl mx-auto mb-10 leading-relaxed font-normal"
+          >
+            The intelligent full-stack learning platform. Interactive GPU simulations, LangChain RAG mentor, and verified hiring pipelines designed for modern AI engineers.
           </motion.p>
 
           {/* CTAs */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.75 }}
-            className="flex flex-wrap items-center justify-center gap-4 mb-16">
-            <MagneticBtn to={token ? '/dashboard' : '/register'}
-              className="relative overflow-hidden text-white font-semibold px-8 py-4 rounded-2xl text-base"
-              style={{ background: 'linear-gradient(135deg,#5b6af5,#7c3aed)', boxShadow: '0 0 40px rgba(91,106,245,0.5), 0 4px 24px rgba(0,0,0,0.4)' }}>
-              <motion.div className="absolute inset-0 opacity-0 hover:opacity-100 transition-opacity"
-                style={{ background: 'linear-gradient(135deg,#7c3aed,#5b6af5)' }} />
-              <span className="relative flex items-center gap-2">
-                {token ? 'Open Dashboard' : 'Start for Free'} <ArrowRight size={18} />
-              </span>
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.3 }}
+            className="flex flex-wrap items-center justify-center gap-4 mb-16"
+          >
+            <MagneticBtn
+              to={token ? '/dashboard' : '/register'}
+              className="btn btn-primary btn-lg shadow-xl shadow-indigo-500/40"
+            >
+              <span>{token ? 'Launch Dashboard' : 'Start Learning Free'}</span>
+              <ArrowRight size={18} />
             </MagneticBtn>
-            <a href="#features"
-              className="flex items-center gap-2.5 px-7 py-4 rounded-2xl text-base font-medium text-white/70 hover:text-white transition-all border border-white/10 hover:border-white/20 hover:bg-white/[0.04]">
-              <Play size={16} /> See How It Works
+            <a
+              href="#demo"
+              className="btn btn-ghost btn-lg border-white/[0.12] hover:bg-white/[0.08]"
+            >
+              <Play size={16} fill="currentColor" /> Live Interactive Demo
             </a>
           </motion.div>
 
-          {/* Stats */}
+          {/* Interactive Simulation Console */}
+          <div id="demo" className="mt-4">
+            <NeuralTerminalHero />
+          </div>
+
+          {/* Social Proof Stats */}
           <motion.div
-            initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.9 }}
-            className="flex flex-wrap justify-center gap-8 sm:gap-16">
-            {[['50K+','Learners'],['200+','Courses'],['87%','Job Rate'],['₹92K','Avg Salary']].map(([v, l]) => (
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.7, duration: 0.8 }}
+            className="grid grid-cols-2 sm:grid-cols-4 gap-6 mt-16 max-w-3xl mx-auto border-t border-white/[0.08] pt-10"
+          >
+            {[
+              ['50K+', 'Active Engineers'],
+              ['200+', 'Curated Modules'],
+              ['87%', 'Placement Rate'],
+              ['14ms', 'Inference Latency'],
+            ].map(([v, l]) => (
               <div key={l} className="text-center">
-                <div className="font-head font-black text-2xl sm:text-3xl"
-                  style={{ background: 'linear-gradient(135deg,#818cf8,#38bdf8)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>
-                  {v}
-                </div>
-                <div className="text-white/35 text-xs mt-0.5">{l}</div>
+                <div className="font-head font-extrabold text-2xl sm:text-3xl text-white tracking-tight">{v}</div>
+                <div className="text-slate-400 text-xs mt-1 font-medium">{l}</div>
               </div>
             ))}
           </motion.div>
-        </motion.div>
-
-        {/* AI Orb (desktop only) */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.5 }} animate={{ opacity: 0.6, scale: 1 }}
-          transition={{ delay: 1.2, duration: 1.5, ease: [0.16, 1, 0.3, 1] }}
-          className="absolute right-[5%] top-1/2 -translate-y-1/2 hidden xl:block pointer-events-none">
-          <AIOrb />
-        </motion.div>
-
-        {/* Scroll indicator */}
-        <motion.div
-          animate={{ y: [0, 8, 0], opacity: [0.4, 1, 0.4] }}
-          transition={{ duration: 2.5, repeat: Infinity }}
-          style={{ opacity: Math.max(0, 1 - scrollY / 200) }}
-          className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2">
-          <div className="text-[10px] text-white/30 uppercase tracking-widest">Scroll</div>
-          <ChevronDown size={18} className="text-white/30" />
-        </motion.div>
-      </section>
-
-      {/* ══ STATS BAND ══════════════════════════════════════════ */}
-      <section className="relative py-16 overflow-hidden">
-        <div className="absolute inset-0" style={{ background: 'linear-gradient(90deg, rgba(91,106,245,0.05), rgba(124,58,237,0.07), rgba(6,182,212,0.05))' }} />
-        <div className="absolute inset-y-0 left-0 w-px bg-gradient-to-b from-transparent via-accent/30 to-transparent" />
-        <div className="absolute inset-y-0 right-0 w-px bg-gradient-to-b from-transparent via-accent/30 to-transparent" />
-        <div className="max-w-5xl mx-auto px-6 flex flex-wrap justify-center gap-10 sm:gap-20">
-          {[['50K+','Active Learners'],['200+','Expert Courses'],['87%','Job Placement'],['₹92K','Avg Package']].map(([v, l], i) => (
-            <Reveal key={l} delay={i * 0.1}>
-              <div className="text-center">
-                <div className="font-head font-black text-4xl sm:text-5xl mb-1"
-                  style={{ background: 'linear-gradient(135deg,#818cf8,#a78bfa,#38bdf8)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text', whiteSpace: 'nowrap' }}>
-                  <Counter to={v} />
-                </div>
-                <div className="text-white/40 text-sm">{l}</div>
-              </div>
-            </Reveal>
-          ))}
         </div>
       </section>
 
-      {/* ══ FEATURES — INTERACTIVE DEMOS ════════════════════════ */}
-      <section id="features" className="py-28 px-5 sm:px-8 max-w-7xl mx-auto">
-        <div className="text-center mb-20">
+      {/* ══ BENTO GRID PLATFORM PILLARS ══════════════════════════ */}
+      <section id="features" className="py-24 px-5 sm:px-8 max-w-7xl mx-auto">
+        <div className="text-center max-w-2xl mx-auto mb-16">
           <Reveal>
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold tracking-widest uppercase mb-5"
-              style={{ background: 'rgba(91,106,245,0.1)', border: '1px solid rgba(91,106,245,0.25)', color: '#818cf8' }}>
-              <Sparkles size={12} /> Platform Features
-            </span>
-          </Reveal>
-          <Reveal delay={0.1}>
-            <h2 className="font-head font-black tracking-tight mb-4"
-              style={{ fontSize: 'clamp(2.2rem,5vw,4rem)', color: '#f0f0ff' }}>
-              Everything you need to<br />
-              <span style={{ background: 'linear-gradient(135deg,#818cf8,#38bdf8)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>
-                land your dream role
-              </span>
+            <span className="badge badge-purple mb-3 text-xs uppercase tracking-wider">Engineered for Excellence</span>
+            <h2 className="font-head font-extrabold text-3xl sm:text-5xl tracking-tight text-white mb-4">
+              Everything Needed to Ship <br />
+              <span className="grad-text">Production AI Systems</span>
             </h2>
-          </Reveal>
-          <Reveal delay={0.2}>
-            <p className="text-white/40 text-lg max-w-xl mx-auto">
-              {token ? 'You have full access to every feature below.' : 'Hover any card to preview the experience.'}
+            <p className="text-slate-400 text-base leading-relaxed">
+              No toy tutorials. Learn by building real foundational architectures, RAG pipelines, fine-tuned models, and scalable APIs.
             </p>
           </Reveal>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          {FEATURES_GRID.map((f, i) => (
-            <Reveal key={f.title} delay={i * 0.08}>
-              <HoloCard className="card overflow-hidden cursor-pointer group"
-                style={{ borderColor: 'rgba(91,106,245,0.12)' }}>
-                <motion.div
-                  className="absolute inset-0 rounded-[inherit] opacity-0 group-hover:opacity-100 transition-opacity duration-500"
-                  style={{ background: 'linear-gradient(135deg,rgba(91,106,245,0.05),rgba(124,58,237,0.03))' }} />
-                <div className="p-5 pb-0">
-                  <div className="flex items-center gap-3 mb-4">
-                    <div className="w-11 h-11 rounded-2xl flex items-center justify-center border"
-                      style={{ background: 'rgba(91,106,245,0.12)', borderColor: 'rgba(91,106,245,0.2)' }}>
-                      <f.icon size={20} className="text-accent" />
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          {PLATFORM_PILLARS.map((p, i) => (
+            <Reveal key={p.title} delay={i * 0.07}>
+              <HoloCard className="card card-hover p-6 h-full flex flex-col justify-between border-white/[0.08]">
+                <div>
+                  <div className="flex items-center justify-between mb-5">
+                    <div
+                      className="w-12 h-12 rounded-2xl flex items-center justify-center border shadow-md"
+                      style={{ background: `${p.color}15`, borderColor: `${p.color}35`, color: p.color }}
+                    >
+                      <p.icon size={22} />
                     </div>
-                    <div>
-                      <h3 className="font-head font-bold text-sm text-white">{f.title}</h3>
-                      <p className="text-white/40 text-xs">{f.desc}</p>
-                    </div>
-                    {token && <span className="ml-auto badge badge-green text-[9px]">Active</span>}
-                    {!token && <Lock size={13} className="ml-auto text-white/20" />}
+                    <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-white/[0.04] text-slate-300 border border-white/[0.08]">
+                      {p.tag}
+                    </span>
                   </div>
-                  <FeatureVisual type={f.type} />
+                  <h3 className="font-head font-bold text-lg text-white mb-2">{p.title}</h3>
+                  <p className="text-slate-400 text-sm leading-relaxed">{p.desc}</p>
                 </div>
-                <div className="px-5 py-4">
-                  <button
-                    onClick={() => navigate(token ? (f.type === 'ai' ? '/ai-assistant' : f.type === 'resume' ? '/resume' : f.type === 'jobs' ? '/jobs' : '/progress') : '/register')}
-                    className="text-accent text-xs font-semibold hover:gap-2 flex items-center gap-1.5 transition-all">
-                    {token ? 'Open Feature' : 'Unlock Free'} <ArrowRight size={12} />
-                  </button>
+
+                <div className="mt-6 pt-4 border-t border-white/[0.06] flex items-center justify-between">
+                  <Link
+                    to={token ? '/courses' : '/register'}
+                    className="text-xs font-semibold text-indigo-400 hover:text-indigo-300 flex items-center gap-1.5 transition-colors"
+                  >
+                    Explore Pillar <ArrowRight size={13} />
+                  </Link>
+                  <span className="text-[11px] text-slate-500 font-mono">0{i + 1}</span>
                 </div>
               </HoloCard>
             </Reveal>
@@ -659,336 +647,278 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* ══ 8-FEATURE GRID ══════════════════════════════════════ */}
-      <section className="py-20 px-5 sm:px-8" style={{ background: 'linear-gradient(180deg,transparent,rgba(91,106,245,0.04),transparent)' }}>
-        <div className="max-w-7xl mx-auto">
-          <Reveal><div className="text-center mb-14">
-            <h2 className="font-head font-black tracking-tight" style={{ fontSize: 'clamp(2rem,4vw,3.5rem)', color: '#f0f0ff' }}>
-              Built for serious learners
-            </h2>
-          </div></Reveal>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {[
-              { icon: Zap,        title: 'Adaptive AI Paths',       desc: 'Curriculum that evolves with you every session.' },
-              { icon: BarChart2,  title: 'Real-time Analytics',     desc: 'Live skill map, streak and gap analysis.' },
-              { icon: Users,      title: 'Expert Community',        desc: '50K+ learners and FAANG mentors.' },
-              { icon: Award,      title: 'Verified Certificates',   desc: 'Trusted by 1,000+ hiring companies.' },
-              { icon: Briefcase,  title: 'Live Job Portal',         desc: 'Roles matched to your exact skill set.' },
-              { icon: Code,       title: 'Project-First Learning',  desc: 'Ship real products. Build a real portfolio.' },
-              { icon: FileText,   title: 'AI Resume Builder',       desc: 'ATS-perfect resume generated in seconds.' },
-              { icon: Globe,      title: 'Weekly Live Sessions',    desc: 'Expert AMAs every week. Never stop growing.' },
-            ].map((f, i) => (
-              <Reveal key={f.title} delay={i * 0.06}>
-                <motion.div whileHover={{ y: -5, borderColor: 'rgba(91,106,245,0.3)' }}
-                  transition={{ type: 'spring', stiffness: 400 }}
-                  className="card p-6 group cursor-default h-full">
-                  <div className="w-11 h-11 rounded-2xl mb-4 flex items-center justify-center border group-hover:scale-110 transition-transform"
-                    style={{ background: 'rgba(91,106,245,0.1)', borderColor: 'rgba(91,106,245,0.15)' }}>
-                    <f.icon size={20} className="text-accent" />
-                  </div>
-                  <h3 className="font-head font-bold text-sm mb-2 text-white">{f.title}</h3>
-                  <p className="text-white/40 text-xs leading-relaxed">{f.desc}</p>
-                </motion.div>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ══ FEATURED COURSES ════════════════════════════════════ */}
-      <section className="py-24 px-5 sm:px-8 max-w-7xl mx-auto">
-        <div className="flex items-center justify-between mb-12 flex-wrap gap-4">
+      {/* ══ FEATURED COURSES SHOWCASE ════════════════════════════ */}
+      <section id="curriculum" className="py-24 px-5 sm:px-8 max-w-7xl mx-auto border-t border-white/[0.06]">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
           <Reveal>
             <div>
-              <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-widest mb-3"
-                style={{ background: 'rgba(91,106,245,0.08)', border: '1px solid rgba(91,106,245,0.2)', color: '#818cf8' }}>
-                Featured
-              </span>
-              <h2 className="font-head font-black text-3xl sm:text-4xl tracking-tight" style={{ color: '#f0f0ff' }}>
-                Courses built for outcomes
+              <span className="badge badge-blue mb-2.5 text-xs">Curriculum</span>
+              <h2 className="font-head font-extrabold text-3xl sm:text-4xl text-white tracking-tight">
+                High-Impact Engineering Tracks
               </h2>
+              <p className="text-slate-400 text-sm mt-1">Structured modules from zero to production deployment</p>
             </div>
           </Reveal>
-          <Link to={token ? '/courses' : '/register'} className="btn btn-ghost">
-            View all <ArrowRight size={16} />
+          <Link to={token ? '/courses' : '/register'} className="btn btn-ghost text-xs">
+            View All Courses <ArrowRight size={14} />
           </Link>
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {(featured.length ? featured : Array(3).fill(null)).map((course, i) =>
             course ? (
-              <Reveal key={course._id} delay={i * 0.1}>
-                <HoloCard className="card overflow-hidden cursor-pointer group h-full">
-                  <div className="relative h-44 overflow-hidden">
-                    {course.thumbnail
-                      ? <img src={course.thumbnail} alt={course.title} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
-                      : <div className="w-full h-full" style={{ background: 'linear-gradient(135deg,rgba(91,106,245,0.2),rgba(124,58,237,0.1))' }} />
-                    }
-                    <div className="absolute inset-0" style={{ background: 'linear-gradient(to top, rgba(4,4,10,0.9), transparent)' }} />
-                    <span className="badge badge-blue absolute top-3 left-3 text-[10px]">{course.category}</span>
-                    {!token && <div className="absolute top-3 right-3 w-6 h-6 rounded-full bg-black/60 flex items-center justify-center"><Lock size={10} className="text-white/60" /></div>}
+              <Reveal key={course._id || course.id} delay={i * 0.1}>
+                <div
+                  onClick={() => navigate(token ? `/courses/${course.slug}` : '/register')}
+                  className="card card-hover overflow-hidden cursor-pointer group flex flex-col justify-between h-full"
+                >
+                  <div className="relative h-48 overflow-hidden rounded-t-2xl">
+                    <img
+                      src={course.thumbnail}
+                      alt={course.title}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#05070e] via-transparent to-transparent" />
+                    <span className="badge badge-blue absolute top-3 left-3 text-[11px]">{course.category}</span>
+                    <span className="badge bg-black/60 text-slate-200 border-white/10 absolute top-3 right-3 text-[11px]">
+                      {course.level}
+                    </span>
                   </div>
-                  <div className="p-5">
-                    <h3 className="font-head font-bold text-sm mb-1 line-clamp-2 group-hover:text-accent transition-colors">{course.title}</h3>
-                    <p className="text-white/40 text-xs mb-3">{course.instructor?.name}</p>
-                    <div className="flex items-center justify-between">
-                      <span className="font-head font-black text-xl text-accent">₹{course.price?.toLocaleString('en-IN')}</span>
-                      <span className="text-amber-400 text-xs flex items-center gap-1"><Star size={10} fill="currentColor" />{course.rating?.toFixed(1)}</span>
+                  <div className="p-5 flex-1 flex flex-col justify-between">
+                    <div>
+                      <h3 className="font-head font-bold text-base text-white group-hover:text-indigo-400 transition-colors mb-2 line-clamp-2">
+                        {course.title}
+                      </h3>
+                      <p className="text-xs text-slate-400 line-clamp-2 mb-4 leading-relaxed">
+                        {course.shortDescription || course.description}
+                      </p>
+                    </div>
+
+                    <div className="pt-3 border-t border-white/[0.06] flex items-center justify-between">
+                      <span className="font-head font-extrabold text-xl text-white">₹{course.price}</span>
+                      <span className="text-xs font-semibold text-indigo-400 flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                        Enroll Now →
+                      </span>
                     </div>
                   </div>
-                </HoloCard>
+                </div>
               </Reveal>
             ) : (
-              <div key={i} className="card overflow-hidden animate-pulse">
-                <div className="h-44 bg-white/[0.04]" />
-                <div className="p-5 space-y-2">
-                  <div className="h-3 bg-white/[0.04] rounded w-3/4" />
-                  <div className="h-2 bg-white/[0.03] rounded w-1/2" />
-                </div>
-              </div>
+              <div key={i} className="card p-6 h-64 animate-pulse bg-white/[0.02]" />
             )
           )}
         </div>
       </section>
 
-      {/* ══ JOBS SECTION ════════════════════════════════════════ */}
-      <section className="py-24 px-5 sm:px-8" style={{ background: 'linear-gradient(180deg,transparent,rgba(124,58,237,0.04),transparent)' }}>
-        <div className="max-w-7xl mx-auto">
-          <div className="flex items-center justify-between mb-12 flex-wrap gap-4">
-            <Reveal>
-              <div>
-                <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-widest mb-3"
-                  style={{ background: 'rgba(16,185,129,0.08)', border: '1px solid rgba(16,185,129,0.2)', color: '#34d399' }}>
-                  <Briefcase size={11} /> Hiring Now
-                </span>
-                <h2 className="font-head font-black text-3xl sm:text-4xl tracking-tight" style={{ color: '#f0f0ff' }}>
-                  Land your next role
-                </h2>
-              </div>
-            </Reveal>
-            <Link to={token ? '/jobs' : '/register'} className="btn btn-ghost">Browse all <ArrowRight size={16} /></Link>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {(jobs.length ? jobs : Array(4).fill(null)).map((job, i) =>
-              job ? (
-                <Reveal key={job._id} delay={i * 0.08}>
-                  <motion.div whileHover={{ y: -3 }} transition={{ type: 'spring', stiffness: 400 }}
-                    className="card p-5 flex items-center gap-4 cursor-pointer group"
-                    onClick={() => navigate(token ? '/jobs' : '/register')}>
-                    <div className="w-12 h-12 rounded-2xl flex items-center justify-center text-xl flex-shrink-0 border border-white/[0.06]"
-                      style={{ background: 'rgba(255,255,255,0.04)' }}>
-                      {['🤖','▲','🧠','💳','✦'][i % 5]}
+      {/* ══ JOB PORTAL PREVIEW ═══════════════════════════════════ */}
+      <section id="jobs" className="py-24 px-5 sm:px-8 max-w-7xl mx-auto border-t border-white/[0.06]">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4">
+          <Reveal>
+            <div>
+              <span className="badge badge-green mb-2.5 text-xs">Direct Pipeline</span>
+              <h2 className="font-head font-extrabold text-3xl sm:text-4xl text-white tracking-tight">
+                Active Hiring Opportunities
+              </h2>
+              <p className="text-slate-400 text-sm mt-1">Get matched with top startups and global enterprises</p>
+            </div>
+          </Reveal>
+          <Link to={token ? '/jobs' : '/register'} className="btn btn-ghost text-xs">
+            Browse All Roles <ArrowRight size={14} />
+          </Link>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {(jobs.length ? jobs : Array(4).fill(null)).map((job, i) =>
+            job ? (
+              <Reveal key={job.id || job._id} delay={i * 0.08}>
+                <div
+                  onClick={() => navigate(token ? '/jobs' : '/register')}
+                  className="card card-hover p-5 flex items-center justify-between gap-4 cursor-pointer group"
+                >
+                  <div className="flex items-center gap-4 min-w-0">
+                    <div className="w-12 h-12 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-300 font-head font-bold text-lg flex-shrink-0">
+                      {job.company?.[0] || 'C'}
                     </div>
-                    <div className="flex-1 min-w-0">
-                      <p className="font-head font-bold text-sm group-hover:text-accent transition-colors">{job.title}</p>
-                      <p className="text-white/40 text-xs">{job.company} · {job.location}</p>
-                      <div className="flex gap-1.5 mt-1.5 flex-wrap">
-                        {job.tags?.slice(0, 3).map(t => <span key={t} className="badge badge-blue text-[9px]">{t}</span>)}
+                    <div className="min-w-0">
+                      <p className="font-head font-bold text-sm text-white group-hover:text-indigo-400 transition-colors truncate">
+                        {job.title}
+                      </p>
+                      <p className="text-xs text-slate-400 mt-0.5">{job.company} · {job.location}</p>
+                      <div className="flex gap-1.5 mt-2 flex-wrap">
+                        {job.tags?.slice(0, 3).map(tag => (
+                          <span key={tag} className="text-[10px] font-mono px-2 py-0.5 rounded-md bg-white/[0.04] text-slate-300 border border-white/[0.08]">
+                            {tag}
+                          </span>
+                        ))}
                       </div>
                     </div>
-                    <div className="text-right flex-shrink-0">
-                      <p className="text-emerald-400 text-sm font-bold">{job.salary}</p>
-                      <span className="badge badge-green text-[9px] mt-1">{job.type}</span>
-                    </div>
-                    {!token && <Lock size={13} className="text-white/20 flex-shrink-0" />}
-                  </motion.div>
-                </Reveal>
-              ) : (
-                <div key={i} className="card p-5 flex items-center gap-4 animate-pulse">
-                  <div className="w-12 h-12 rounded-2xl bg-white/[0.04] flex-shrink-0" />
-                  <div className="flex-1 space-y-2">
-                    <div className="h-3 bg-white/[0.04] rounded w-2/3" />
-                    <div className="h-2 bg-white/[0.03] rounded w-1/2" />
+                  </div>
+
+                  <div className="text-right flex-shrink-0">
+                    <p className="text-sm font-bold text-emerald-400">{job.salary}</p>
+                    <span className="badge badge-green text-[10px] mt-1">{job.type}</span>
                   </div>
                 </div>
-              )
-            )}
-          </div>
-          {!token && (
-            <Reveal delay={0.3}>
-              <div className="text-center mt-8 py-6 rounded-2xl border border-dashed border-white/[0.08]">
-                <p className="text-white/30 text-sm mb-3">Sign up to view full details and apply</p>
-                <Link to="/register" className="btn btn-primary btn-sm inline-flex">
-                  Unlock Job Portal <ArrowRight size={14} />
-                </Link>
-              </div>
-            </Reveal>
+              </Reveal>
+            ) : (
+              <div key={i} className="card p-5 h-24 animate-pulse bg-white/[0.02]" />
+            )
           )}
         </div>
       </section>
 
-      {/* ══ TESTIMONIALS ════════════════════════════════════════ */}
-      <section className="py-24 px-5 sm:px-8 max-w-7xl mx-auto overflow-hidden">
-        <div className="text-center mb-14">
+      {/* ══ TESTIMONIALS ═════════════════════════════════════════ */}
+      <section className="py-24 px-5 sm:px-8 max-w-7xl mx-auto border-t border-white/[0.06]">
+        <div className="text-center max-w-xl mx-auto mb-14">
           <Reveal>
-            <h2 className="font-head font-black tracking-tight" style={{ fontSize: 'clamp(2rem,4vw,3.5rem)', color: '#f0f0ff' }}>
-              Real results. Real people.
+            <span className="badge badge-amber mb-3 text-xs uppercase tracking-wider">Verified Alumni</span>
+            <h2 className="font-head font-extrabold text-3xl sm:text-4xl text-white tracking-tight">
+              Trusted by Developers Worldwide
             </h2>
           </Reveal>
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
           {TESTIMONIALS.map((t, i) => (
-            <Reveal key={t.name} delay={i * 0.07}>
-              <motion.div whileHover={{ y: -4 }} transition={{ type: 'spring', stiffness: 300 }}
-                className="card p-6 h-full flex flex-col">
-                <div className="flex gap-0.5 mb-4">
-                  {Array(t.rating).fill(null).map((_, j) => <Star key={j} size={13} className="text-amber-400 fill-amber-400" />)}
+            <Reveal key={t.name} delay={i * 0.08}>
+              <div className="card p-6 h-full flex flex-col justify-between">
+                <div>
+                  <div className="flex gap-1 mb-4 text-amber-400">
+                    {Array(t.rating).fill(null).map((_, idx) => (
+                      <Star key={idx} size={14} fill="currentColor" />
+                    ))}
+                  </div>
+                  <p className="text-slate-300 text-sm leading-relaxed mb-6 italic">"{t.text}"</p>
                 </div>
-                <p className="text-white/55 text-sm leading-relaxed italic flex-1 mb-5">"{t.text}"</p>
-                <div className="flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-full flex items-center justify-center text-xs font-bold text-white flex-shrink-0"
-                    style={{ background: 'linear-gradient(135deg,#5b6af5,#7c3aed)' }}>{t.av}</div>
+
+                <div className="flex items-center gap-3 pt-4 border-t border-white/[0.06]">
+                  <div className="w-9 h-9 rounded-full bg-gradient-to-tr from-accent to-accent2 flex items-center justify-center font-bold text-white text-xs">
+                    {t.av}
+                  </div>
                   <div>
-                    <p className="font-semibold text-sm text-white">{t.name}</p>
-                    <p className="text-white/35 text-xs">{t.role}</p>
+                    <p className="font-head font-bold text-sm text-white">{t.name}</p>
+                    <p className="text-xs text-slate-400">{t.role}</p>
                   </div>
                 </div>
-              </motion.div>
+              </div>
             </Reveal>
           ))}
         </div>
       </section>
 
-      {/* ══ FOUNDER SECTION ═════════════════════════════════════ */}
-      <section className="py-24 px-5 sm:px-8" style={{ background: 'linear-gradient(180deg,transparent,rgba(91,106,245,0.05),transparent)' }}>
-        <div className="max-w-5xl mx-auto">
-          <Reveal>
-            <div className="text-center mb-14">
-              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-widest mb-5"
-                style={{ background: 'rgba(91,106,245,0.1)', border: '1px solid rgba(91,106,245,0.25)', color: '#818cf8' }}>
-                Meet the Founder
-              </span>
-              <h2 className="font-head font-black tracking-tight" style={{ fontSize: 'clamp(2rem,4vw,3.5rem)', color: '#f0f0ff' }}>
-                The person behind NeuralLearn
-              </h2>
-            </div>
-          </Reveal>
-          <Reveal delay={0.1}>
-            <HoloCard className="card overflow-hidden" style={{ background: 'linear-gradient(135deg,rgba(91,106,245,0.08),rgba(124,58,237,0.05))', borderColor: 'rgba(91,106,245,0.2)' }}>
-              <div className="flex flex-col md:flex-row items-center gap-8 sm:gap-12 p-8 sm:p-10">
-                <div className="flex-shrink-0">
-                  <div className="relative">
-                    <div className="absolute -inset-3 rounded-[24px] blur-xl" style={{ background: 'linear-gradient(135deg,rgba(91,106,245,0.3),rgba(124,58,237,0.2))' }} />
-                    <div className="relative w-48 h-52 sm:w-56 sm:h-64 rounded-[20px] overflow-hidden border-2"
-                      style={{ borderColor: 'rgba(91,106,245,0.35)', boxShadow: '0 0 50px rgba(91,106,245,0.25)' }}>
-                      <img src={founder} alt="Arpit Aware" className="w-full h-full object-cover object-top" />
-                    </div>
-                    <motion.div className="absolute -bottom-3 -right-3 px-4 py-2 rounded-2xl border shadow-xl"
-                      style={{ background: 'rgba(8,8,16,0.95)', borderColor: 'rgba(91,106,245,0.3)' }}
-                      animate={{ y: [-2, 2, -2] }} transition={{ duration: 3, repeat: Infinity }}>
-                      <div className="flex items-center gap-1.5">
-                        <div className="w-1.5 h-1.5 bg-emerald-400 rounded-full animate-pulse" />
-                        <span className="text-xs font-semibold text-white">Building NeuralLearn</span>
-                      </div>
-                    </motion.div>
-                  </div>
-                </div>
-                <div className="flex-1 text-center md:text-left">
-                  <h3 className="font-head font-black text-3xl mb-1" style={{ color: '#f0f0ff' }}>Arpit Aware</h3>
-                  <p className="text-accent font-semibold text-base mb-4">Founder, CEO & Lead Developer</p>
-                  <div className="flex flex-wrap gap-2 mb-5 justify-center md:justify-start">
-                    {['Full-Stack Dev','AI Enthusiast','MERN Stack','React Native'].map(tag => (
-                      <span key={tag} className="badge badge-blue">{tag}</span>
-                    ))}
-                  </div>
-                  <p className="text-white/55 text-sm leading-relaxed mb-5 max-w-xl">
-                    Hi! I am Arpit, a passionate full-stack developer from India. I built NeuralLearn because
-                    I experienced firsthand how hard it is to break into tech without good resources.
-                    I wanted to create the platform I wished had existed — combining AI-powered learning,
-                    real-world projects, and a direct path to employment.
-                  </p>
-                  <div className="flex flex-wrap gap-4 text-white/40 text-sm mb-5 justify-center md:justify-start">
-                    <span className="flex items-center gap-1.5"><MapPin size={13} /> India</span>
-                    <span className="flex items-center gap-1.5"><Mail size={13} /> arpit@neurallearn.io</span>
-                  </div>
-                  <div className="flex items-center gap-3 justify-center md:justify-start">
-                    <a href="https://github.com" target="_blank" rel="noopener noreferrer" className="btn btn-ghost btn-sm gap-2"><Github size={15} /> GitHub</a>
-                    <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="btn btn-ghost btn-sm gap-2"><Linkedin size={15} /> LinkedIn</a>
-                    <Link to="/about" className="btn btn-ghost btn-sm gap-2">Full Story <ArrowRight size={13} /></Link>
-                  </div>
-                </div>
-              </div>
-            </HoloCard>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* ══ FINAL CTA ════════════════════════════════════════════ */}
-      <section className="py-32 px-5 sm:px-8 relative overflow-hidden">
-        <Orb size={600} color="#5b6af5" x="10%" y="10%" delay={0} duration={10} />
-        <Orb size={500} color="#7c3aed" x="50%" y="20%" delay={2} duration={8} />
-        <div className="relative z-10 text-center max-w-3xl mx-auto">
-          <Reveal>
-            <h2 className="font-head font-black tracking-tight mb-5"
-              style={{ fontSize: 'clamp(2.5rem,6vw,5rem)', color: '#f0f0ff', lineHeight: 1.05 }}>
-              Your future starts<br />
-              <span style={{ background: 'linear-gradient(135deg,#818cf8,#a78bfa,#38bdf8)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>
-                today.
-              </span>
+      {/* ══ FOUNDER & ARCHITECT SECTION ══════════════════════════ */}
+      <section className="py-24 px-5 sm:px-8 max-w-5xl mx-auto border-t border-white/[0.06]">
+        <Reveal>
+          <div className="text-center mb-12">
+            <span className="badge badge-purple mb-3 text-xs uppercase tracking-wider">Meet the Architect</span>
+            <h2 className="font-head font-extrabold text-3xl sm:text-4xl text-white tracking-tight">
+              Behind the NeuralLearn Ecosystem
             </h2>
-          </Reveal>
-          <Reveal delay={0.1}>
-            <p className="text-white/40 text-xl mb-10 leading-relaxed">
-              Join 50,000+ learners building careers in tech.<br />No credit card. Cancel anytime.
-            </p>
-          </Reveal>
-          <Reveal delay={0.2}>
-            <div className="flex flex-wrap gap-4 justify-center mb-8">
-              <MagneticBtn to={token ? '/dashboard' : '/register'}
-                className="relative overflow-hidden text-white font-semibold px-10 py-4 rounded-2xl text-lg"
-                style={{ background: 'linear-gradient(135deg,#5b6af5,#7c3aed)', boxShadow: '0 0 60px rgba(91,106,245,0.5), 0 4px 30px rgba(0,0,0,0.4)' }}>
-                <span className="flex items-center gap-2">
-                  {token ? 'Go to Dashboard' : 'Start for Free'} <ArrowRight size={20} />
-                </span>
-              </MagneticBtn>
-              {!token && <Link to="/login" className="flex items-center gap-2 px-8 py-4 rounded-2xl text-lg font-medium text-white/60 hover:text-white border border-white/10 hover:border-white/20 transition-all">Already a member</Link>}
+          </div>
+        </Reveal>
+
+        <Reveal delay={0.1}>
+          <div className="card p-8 sm:p-10 border-white/[0.12] bg-[#090d1a]/80 backdrop-blur-2xl">
+            <div className="flex flex-col md:flex-row items-center gap-8 sm:gap-12">
+              <div className="relative flex-shrink-0">
+                <div className="w-48 h-56 rounded-3xl overflow-hidden border-2 border-indigo-500/40 shadow-2xl shadow-indigo-500/30">
+                  <img src={founder} alt="Arpit Aware" className="w-full h-full object-cover object-top" />
+                </div>
+                <div className="absolute -bottom-3 -right-3 px-3.5 py-1.5 rounded-xl bg-[#0e1424] border border-indigo-500/40 text-[11px] font-mono text-emerald-400 font-semibold shadow-xl flex items-center gap-1.5">
+                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" /> AI Engineer
+                </div>
+              </div>
+
+              <div className="flex-1 text-center md:text-left">
+                <h3 className="font-head font-extrabold text-2xl sm:text-3xl text-white mb-1">Arpit Aware</h3>
+                <p className="text-sm font-semibold text-indigo-400 mb-4">Founder, AI Engineer & Full-Stack Architect</p>
+
+                <div className="flex flex-wrap gap-2 mb-5 justify-center md:justify-start">
+                  {['AI Engineering', 'Python / FastAPI', 'LangChain & RAG', 'React 18 & Vite', 'Async PostgreSQL'].map(tag => (
+                    <span key={tag} className="badge badge-blue text-[11px]">{tag}</span>
+                  ))}
+                </div>
+
+                <p className="text-slate-300 text-sm leading-relaxed mb-6">
+                  "I created NeuralLearn to bridge the gap between academic theory and real-world production engineering. Every module, interactive sandbox, and AI tutor on this platform is built using modern production architectures so developers master skills that top tech companies actually hire for."
+                </p>
+
+                <div className="flex flex-wrap items-center gap-3 justify-center md:justify-start">
+                  <a
+                    href="https://github.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-ghost btn-sm text-xs gap-1.5"
+                  >
+                    <Github size={14} /> GitHub
+                  </a>
+                  <a
+                    href="https://linkedin.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-ghost btn-sm text-xs gap-1.5"
+                  >
+                    <Linkedin size={14} /> LinkedIn
+                  </a>
+                  <Link to="/about" className="btn btn-primary btn-sm text-xs gap-1.5">
+                    Read Full Story <ArrowRight size={13} />
+                  </Link>
+                </div>
+              </div>
             </div>
-            <div className="flex items-center justify-center gap-6 text-white/25 text-xs flex-wrap">
-              {['No credit card','Cancel anytime','Instant access'].map(t => (
-                <span key={t} className="flex items-center gap-1.5"><CheckCircle2 size={11} className="text-emerald-400" />{t}</span>
-              ))}
+          </div>
+        </Reveal>
+      </section>
+
+      {/* ══ FINAL CALL TO ACTION ═════════════════════════════════ */}
+      <section className="py-28 px-5 sm:px-8 relative overflow-hidden text-center border-t border-white/[0.06]">
+        <Orb size={550} color="#6366f1" x="20%" y="10%" delay={0} duration={9} />
+        <Orb size={450} color="#8b5cf6" x="55%" y="20%" delay={2} duration={8} />
+
+        <div className="relative z-10 max-w-3xl mx-auto">
+          <Reveal>
+            <h2 className="font-head font-extrabold text-4xl sm:text-6xl text-white tracking-tight mb-6 leading-tight">
+              Accelerate Your Career in<br />
+              <span className="grad-text">Production AI Today</span>
+            </h2>
+            <p className="text-slate-400 text-lg mb-10 leading-relaxed max-w-xl mx-auto">
+              Join thousands of engineers building real AI systems. Zero setup required to start.
+            </p>
+            <div className="flex flex-wrap items-center justify-center gap-4">
+              <MagneticBtn
+                to={token ? '/dashboard' : '/register'}
+                className="btn btn-primary btn-lg rounded-2xl shadow-2xl shadow-indigo-500/40 text-base"
+              >
+                <span>{token ? 'Go to Dashboard' : 'Get Started Free'}</span>
+                <ArrowRight size={18} />
+              </MagneticBtn>
+              {!token && (
+                <Link to="/login" className="btn btn-ghost btn-lg text-base">
+                  Member Sign In
+                </Link>
+              )}
             </div>
           </Reveal>
         </div>
       </section>
 
-      {/* ══ FOOTER ══════════════════════════════════════════════ */}
-      <footer className="border-t py-14 px-5 sm:px-8" style={{ borderColor: 'rgba(255,255,255,0.06)' }}>
-        <div className="max-w-7xl mx-auto">
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-8 mb-10">
-            <div className="col-span-2 sm:col-span-1">
-              <div className="flex items-center gap-2.5 mb-4">
-                <div className="w-8 h-8 rounded-xl flex items-center justify-center font-head font-black text-white text-sm"
-                  style={{ background: 'linear-gradient(135deg,#5b6af5,#7c3aed)' }}>N</div>
-                <span className="font-head font-bold text-white">NeuralLearn</span>
-              </div>
-              <p className="text-white/30 text-xs leading-relaxed max-w-[180px]">
-                The intelligent platform that turns learners into hired engineers.
-              </p>
+      {/* ══ LUXURY FOOTER ════════════════════════════════════════ */}
+      <footer className="border-t border-white/[0.08] py-12 px-5 sm:px-8 bg-[#04060c]">
+        <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+          <div className="flex items-center gap-2.5">
+            <div className="w-7 h-7 rounded-lg bg-gradient-to-tr from-accent to-accent2 flex items-center justify-center font-head font-extrabold text-white text-xs shadow-md shadow-indigo-500/30">
+              N
             </div>
-            {[
-              { title: 'Platform', links: [['Courses','/courses'],['AI Assistant','/ai-assistant'],['Resume Builder','/resume'],['Job Portal','/jobs'],['Community','/community']] },
-              { title: 'Company',  links: [['About','/about'],['Blog','/'],['Careers','/'],['Contact','/']] },
-              { title: 'Legal',    links: [['Privacy','/'],['Terms','/'],['Cookies','/']] },
-            ].map(col => (
-              <div key={col.title}>
-                <h4 className="font-head font-bold text-sm text-white mb-4">{col.title}</h4>
-                <ul className="space-y-2">
-                  {col.links.map(([l, path]) => (
-                    <li key={l}>
-                      <Link to={token ? path : '/register'} className="text-white/30 hover:text-white text-xs transition-colors">{l}</Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
+            <span className="font-head font-bold text-white text-sm">NeuralLearn</span>
+            <span className="text-slate-500 text-xs ml-2">© 2026 Developed by Arpit Aware</span>
           </div>
-          <div className="border-t pt-6 flex flex-wrap items-center justify-between gap-4" style={{ borderColor: 'rgba(255,255,255,0.06)' }}>
-            <p className="text-white/20 text-xs">© 2025 NeuralLearn — Built by Arpit Aware</p>
-            <div className="flex gap-4">
-              {[Github, Linkedin, Twitter].map((Icon, i) => (
-                <a key={i} href="#" className="text-white/20 hover:text-white transition-colors"><Icon size={15} /></a>
-              ))}
-            </div>
+
+          <div className="flex items-center gap-6 text-xs text-slate-400">
+            <Link to="/courses" className="hover:text-white transition-colors">Courses</Link>
+            <Link to="/ai-assistant" className="hover:text-white transition-colors">AI Mentor</Link>
+            <Link to="/jobs" className="hover:text-white transition-colors">Jobs</Link>
+            <Link to="/community" className="hover:text-white transition-colors">Community</Link>
+            <Link to="/about" className="hover:text-white transition-colors">About</Link>
           </div>
         </div>
       </footer>
