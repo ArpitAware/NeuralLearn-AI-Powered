@@ -21,3 +21,13 @@ Thumbs.db
 
 # Uploads folder
 backend/uploads/
+
+# Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.db
+*.sqlite3
