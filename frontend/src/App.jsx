@@ -1,6 +1,7 @@
 import { Routes, Route, Navigate } from 'react-router-dom';
 import { useEffect } from 'react';
 import useAuthStore from './store/authStore';
+import useThemeStore from './store/themeStore';
 import DashboardLayout from './components/layout/DashboardLayout';
 import LandingPage from './pages/LandingPage';
 import LoginPage from './pages/LoginPage';
@@ -40,8 +41,10 @@ const AuthRoute = ({ children }) => {
 
 export default function App() {
   const { token, refreshMe } = useAuthStore();
+  const initTheme = useThemeStore(s => s.initTheme);
 
   useEffect(() => {
+    initTheme();
     const stored = token || localStorage.getItem('nl_token');
     if (stored) refreshMe();
   }, []); // eslint-disable-line react-hooks/exhaustive-deps

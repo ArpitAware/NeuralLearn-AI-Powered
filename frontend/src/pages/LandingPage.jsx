@@ -12,6 +12,8 @@ import { useQuery } from '@tanstack/react-query';
 import { coursesAPI, jobsAPI } from '../services/api';
 import useAuthStore from '../store/authStore';
 import useCartStore from '../store/cartStore';
+import ThemeToggle from '../components/common/ThemeToggle';
+import LuxuryShowcaseSection from '../components/landing/LuxuryShowcaseSection';
 
 /* ─── Smooth Glowing Cursor ─────────────────────────────────── */
 function CursorGlow() {
@@ -133,18 +135,18 @@ function GridBg() {
   return (
     <div className="absolute inset-0 pointer-events-none overflow-hidden">
       <div
-        className="absolute inset-0"
+        className="absolute inset-0 opacity-70 dark:opacity-100 transition-opacity"
         style={{
           backgroundImage:
-            'linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px)',
-          backgroundSize: '64px 64px',
+            'radial-gradient(circle at 1px 1px, rgba(99, 102, 241, 0.15) 1px, transparent 0)',
+          backgroundSize: '40px 40px',
         }}
       />
       <div
         className="absolute inset-0"
         style={{
           background:
-            'radial-gradient(ellipse 90% 65% at 50% -10%, rgba(99, 102, 241, 0.25) 0%, transparent 75%)',
+            'radial-gradient(ellipse 90% 65% at 50% -10%, rgba(99, 102, 241, 0.18) 0%, transparent 75%)',
         }}
       />
     </div>
@@ -432,7 +434,7 @@ export default function LandingPage() {
   const jobs = jobsData?.jobs?.slice(0, 4) || [];
 
   return (
-    <div className="min-h-screen bg-[#05070e] text-slate-100 selection:bg-indigo-500 selection:text-white font-body overflow-x-hidden">
+    <div className="min-h-screen bg-canvas text-slate-900 dark:text-slate-100 selection:bg-indigo-500 selection:text-white font-body overflow-x-hidden transition-colors duration-300">
       <CursorGlow />
 
       {/* ══ FLOATING MODERN GLASS NAVBAR ═════════════════════════ */}
@@ -440,8 +442,8 @@ export default function LandingPage() {
         <nav
           className={`max-w-6xl mx-auto pointer-events-auto rounded-full px-5 sm:px-7 py-3 transition-all duration-300 flex items-center justify-between border ${
             navSolid
-              ? 'bg-[#080c18]/90 backdrop-blur-2xl border-white/[0.12] shadow-2xl shadow-black/80'
-              : 'bg-white/[0.03] backdrop-blur-md border-white/[0.08]'
+              ? 'bg-white/90 dark:bg-[#080c18]/90 backdrop-blur-2xl border-slate-200 dark:border-white/[0.12] shadow-2xl shadow-slate-300/30 dark:shadow-black/80'
+              : 'bg-white/40 dark:bg-white/[0.03] backdrop-blur-md border-slate-200/80 dark:border-white/[0.08]'
           }`}
         >
           {/* Brand Logo */}
@@ -449,33 +451,39 @@ export default function LandingPage() {
             <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-accent to-accent2 flex items-center justify-center font-head font-extrabold text-white text-sm shadow-md shadow-indigo-500/40 border border-white/20">
               N
             </div>
-            <span className="font-head font-bold text-white tracking-tight text-base">NeuralLearn</span>
-            <span className="text-[10px] font-mono px-1.5 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 font-semibold hidden sm:inline-block">
-              v2.0
+            <span className="font-head font-bold text-slate-900 dark:text-white tracking-tight text-base">NeuralLearn</span>
+            <span className="text-[10px] font-mono px-1.5 py-0.5 rounded-full bg-indigo-500/15 text-indigo-600 dark:text-indigo-300 border border-indigo-500/30 font-semibold hidden sm:inline-block">
+              v2.4
             </span>
           </Link>
 
           {/* Navigation Links */}
           <div className="hidden md:flex items-center gap-1.5">
-            <a href="#features" className="px-3.5 py-1.5 text-xs font-medium text-slate-300 hover:text-white transition-colors rounded-lg hover:bg-white/[0.05]">
+            <a href="#showcase" className="px-3.5 py-1.5 text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors rounded-lg hover:bg-slate-100 dark:hover:bg-white/[0.05]">
+              Showcase
+            </a>
+            <a href="#features" className="px-3.5 py-1.5 text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors rounded-lg hover:bg-slate-100 dark:hover:bg-white/[0.05]">
               Features
             </a>
-            <a href="#curriculum" className="px-3.5 py-1.5 text-xs font-medium text-slate-300 hover:text-white transition-colors rounded-lg hover:bg-white/[0.05]">
+            <a href="#curriculum" className="px-3.5 py-1.5 text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors rounded-lg hover:bg-slate-100 dark:hover:bg-white/[0.05]">
               Curriculum
             </a>
-            <a href="#jobs" className="px-3.5 py-1.5 text-xs font-medium text-slate-300 hover:text-white transition-colors rounded-lg hover:bg-white/[0.05]">
+            <a href="#jobs" className="px-3.5 py-1.5 text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors rounded-lg hover:bg-slate-100 dark:hover:bg-white/[0.05]">
               Job Portal
             </a>
-            <Link to="/about" className="px-3.5 py-1.5 text-xs font-medium text-slate-300 hover:text-white transition-colors rounded-lg hover:bg-white/[0.05]">
+            <Link to="/about" className="px-3.5 py-1.5 text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors rounded-lg hover:bg-slate-100 dark:hover:bg-white/[0.05]">
               Founder Story
             </Link>
           </div>
 
           {/* Action Buttons */}
           <div className="flex items-center gap-2.5">
+            {/* Theme Toggle Pill Button */}
+            <ThemeToggle variant="pill" />
+
             {token ? (
               <>
-                <Link to="/cart" className="relative p-2 rounded-full hover:bg-white/[0.08] text-slate-300 hover:text-white transition-colors">
+                <Link to="/cart" className="relative p-2 rounded-full hover:bg-slate-100 dark:hover:bg-white/[0.08] text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors">
                   <ShoppingCart size={16} />
                   {cartCount > 0 && (
                     <span className="absolute top-0 right-0 w-4 h-4 bg-accent text-white text-[9px] font-bold rounded-full flex items-center justify-center">
@@ -492,7 +500,7 @@ export default function LandingPage() {
               </>
             ) : (
               <>
-                <Link to="/login" className="text-xs font-semibold text-slate-300 hover:text-white px-3 py-1.5 transition-colors">
+                <Link to="/login" className="text-xs font-semibold text-slate-700 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-white px-3 py-1.5 transition-colors">
                   Sign In
                 </Link>
                 <MagneticBtn
@@ -531,7 +539,7 @@ export default function LandingPage() {
             initial={{ opacity: 0, y: 25 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.1 }}
-            className="font-head font-extrabold tracking-tight text-white leading-[1.08] mb-6 text-4xl sm:text-6xl md:text-7xl"
+            className="font-head font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.08] mb-6 text-4xl sm:text-6xl md:text-7xl"
           >
             Master AI Engineering.<br />
             <span className="grad-text">From Foundational Models</span><br />
@@ -543,7 +551,7 @@ export default function LandingPage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="text-base sm:text-xl text-slate-300 max-w-2xl mx-auto mb-10 leading-relaxed font-normal"
+            className="text-base sm:text-xl text-slate-600 dark:text-slate-300 max-w-2xl mx-auto mb-10 leading-relaxed font-normal"
           >
             The intelligent full-stack learning platform. Interactive GPU simulations, LangChain RAG mentor, and verified hiring pipelines designed for modern AI engineers.
           </motion.p>
@@ -563,15 +571,20 @@ export default function LandingPage() {
               <ArrowRight size={18} />
             </MagneticBtn>
             <a
-              href="#demo"
-              className="btn btn-ghost btn-lg border-white/[0.12] hover:bg-white/[0.08]"
+              href="#showcase"
+              className="btn btn-ghost btn-lg border-slate-300 dark:border-white/[0.12] hover:bg-slate-100 dark:hover:bg-white/[0.08]"
             >
-              <Play size={16} fill="currentColor" /> Live Interactive Demo
+              <Play size={16} fill="currentColor" /> Live Showcase
             </a>
           </motion.div>
 
+          {/* ══ LUXURY REFERENCE SHOWCASE ══ */}
+          <div id="showcase" className="mb-16">
+            <LuxuryShowcaseSection />
+          </div>
+
           {/* Interactive Simulation Console */}
-          <div id="demo" className="mt-4">
+          <div id="demo" className="mt-8">
             <NeuralTerminalHero />
           </div>
 
@@ -580,7 +593,7 @@ export default function LandingPage() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.7, duration: 0.8 }}
-            className="grid grid-cols-2 sm:grid-cols-4 gap-6 mt-16 max-w-3xl mx-auto border-t border-white/[0.08] pt-10"
+            className="grid grid-cols-2 sm:grid-cols-4 gap-6 mt-16 max-w-3xl mx-auto border-t border-slate-200 dark:border-white/[0.08] pt-10"
           >
             {[
               ['50K+', 'Active Engineers'],
@@ -589,8 +602,8 @@ export default function LandingPage() {
               ['14ms', 'Inference Latency'],
             ].map(([v, l]) => (
               <div key={l} className="text-center">
-                <div className="font-head font-extrabold text-2xl sm:text-3xl text-white tracking-tight">{v}</div>
-                <div className="text-slate-400 text-xs mt-1 font-medium">{l}</div>
+                <div className="font-head font-extrabold text-2xl sm:text-3xl text-slate-900 dark:text-white tracking-tight">{v}</div>
+                <div className="text-slate-500 dark:text-slate-400 text-xs mt-1 font-medium">{l}</div>
               </div>
             ))}
           </motion.div>
@@ -602,11 +615,11 @@ export default function LandingPage() {
         <div className="text-center max-w-2xl mx-auto mb-16">
           <Reveal>
             <span className="badge badge-purple mb-3 text-xs uppercase tracking-wider">Engineered for Excellence</span>
-            <h2 className="font-head font-extrabold text-3xl sm:text-5xl tracking-tight text-white mb-4">
+            <h2 className="font-head font-extrabold text-3xl sm:text-5xl tracking-tight text-slate-900 dark:text-white mb-4">
               Everything Needed to Ship <br />
               <span className="grad-text">Production AI Systems</span>
             </h2>
-            <p className="text-slate-400 text-base leading-relaxed">
+            <p className="text-slate-600 dark:text-slate-400 text-base leading-relaxed">
               No toy tutorials. Learn by building real foundational architectures, RAG pipelines, fine-tuned models, and scalable APIs.
             </p>
           </Reveal>
@@ -615,7 +628,7 @@ export default function LandingPage() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
           {PLATFORM_PILLARS.map((p, i) => (
             <Reveal key={p.title} delay={i * 0.07}>
-              <HoloCard className="card card-hover p-6 h-full flex flex-col justify-between border-white/[0.08]">
+              <HoloCard className="card card-hover p-6 h-full flex flex-col justify-between border-slate-200 dark:border-white/[0.08]">
                 <div>
                   <div className="flex items-center justify-between mb-5">
                     <div
@@ -624,22 +637,22 @@ export default function LandingPage() {
                     >
                       <p.icon size={22} />
                     </div>
-                    <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-white/[0.04] text-slate-300 border border-white/[0.08]">
+                    <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-slate-100 dark:bg-white/[0.04] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-white/[0.08]">
                       {p.tag}
                     </span>
                   </div>
-                  <h3 className="font-head font-bold text-lg text-white mb-2">{p.title}</h3>
-                  <p className="text-slate-400 text-sm leading-relaxed">{p.desc}</p>
+                  <h3 className="font-head font-bold text-lg text-slate-900 dark:text-white mb-2">{p.title}</h3>
+                  <p className="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">{p.desc}</p>
                 </div>
 
-                <div className="mt-6 pt-4 border-t border-white/[0.06] flex items-center justify-between">
+                <div className="mt-6 pt-4 border-t border-slate-200 dark:border-white/[0.06] flex items-center justify-between">
                   <Link
                     to={token ? '/courses' : '/register'}
-                    className="text-xs font-semibold text-indigo-400 hover:text-indigo-300 flex items-center gap-1.5 transition-colors"
+                    className="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:text-indigo-500 flex items-center gap-1.5 transition-colors"
                   >
                     Explore Pillar <ArrowRight size={13} />
                   </Link>
-                  <span className="text-[11px] text-slate-500 font-mono">0{i + 1}</span>
+                  <span className="text-[11px] text-slate-400 dark:text-slate-500 font-mono">0{i + 1}</span>
                 </div>
               </HoloCard>
             </Reveal>
@@ -648,15 +661,15 @@ export default function LandingPage() {
       </section>
 
       {/* ══ FEATURED COURSES SHOWCASE ════════════════════════════ */}
-      <section id="curriculum" className="py-24 px-5 sm:px-8 max-w-7xl mx-auto border-t border-white/[0.06]">
+      <section id="curriculum" className="py-24 px-5 sm:px-8 max-w-7xl mx-auto border-t border-slate-200 dark:border-white/[0.06]">
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
           <Reveal>
             <div>
               <span className="badge badge-blue mb-2.5 text-xs">Curriculum</span>
-              <h2 className="font-head font-extrabold text-3xl sm:text-4xl text-white tracking-tight">
+              <h2 className="font-head font-extrabold text-3xl sm:text-4xl text-slate-900 dark:text-white tracking-tight">
                 High-Impact Engineering Tracks
               </h2>
-              <p className="text-slate-400 text-sm mt-1">Structured modules from zero to production deployment</p>
+              <p className="text-slate-600 dark:text-slate-400 text-sm mt-1">Structured modules from zero to production deployment</p>
             </div>
           </Reveal>
           <Link to={token ? '/courses' : '/register'} className="btn btn-ghost text-xs">
@@ -678,25 +691,25 @@ export default function LandingPage() {
                       alt={course.title}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#05070e] via-transparent to-transparent" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
                     <span className="badge badge-blue absolute top-3 left-3 text-[11px]">{course.category}</span>
-                    <span className="badge bg-black/60 text-slate-200 border-white/10 absolute top-3 right-3 text-[11px]">
+                    <span className="badge bg-black/60 text-white border-white/10 absolute top-3 right-3 text-[11px]">
                       {course.level}
                     </span>
                   </div>
                   <div className="p-5 flex-1 flex flex-col justify-between">
                     <div>
-                      <h3 className="font-head font-bold text-base text-white group-hover:text-indigo-400 transition-colors mb-2 line-clamp-2">
+                      <h3 className="font-head font-bold text-base text-slate-900 dark:text-white group-hover:text-indigo-500 transition-colors mb-2 line-clamp-2">
                         {course.title}
                       </h3>
-                      <p className="text-xs text-slate-400 line-clamp-2 mb-4 leading-relaxed">
+                      <p className="text-xs text-slate-600 dark:text-slate-400 line-clamp-2 mb-4 leading-relaxed">
                         {course.shortDescription || course.description}
                       </p>
                     </div>
 
-                    <div className="pt-3 border-t border-white/[0.06] flex items-center justify-between">
-                      <span className="font-head font-extrabold text-xl text-white">₹{course.price}</span>
-                      <span className="text-xs font-semibold text-indigo-400 flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                    <div className="pt-3 border-t border-slate-200 dark:border-white/[0.06] flex items-center justify-between">
+                      <span className="font-head font-extrabold text-xl text-slate-900 dark:text-white">₹{course.price}</span>
+                      <span className="text-xs font-semibold text-indigo-600 dark:text-indigo-400 flex items-center gap-1 group-hover:translate-x-1 transition-transform">
                         Enroll Now →
                       </span>
                     </div>
@@ -704,22 +717,22 @@ export default function LandingPage() {
                 </div>
               </Reveal>
             ) : (
-              <div key={i} className="card p-6 h-64 animate-pulse bg-white/[0.02]" />
+              <div key={i} className="card p-6 h-64 animate-pulse" />
             )
           )}
         </div>
       </section>
 
       {/* ══ JOB PORTAL PREVIEW ═══════════════════════════════════ */}
-      <section id="jobs" className="py-24 px-5 sm:px-8 max-w-7xl mx-auto border-t border-white/[0.06]">
+      <section id="jobs" className="py-24 px-5 sm:px-8 max-w-7xl mx-auto border-t border-slate-200 dark:border-white/[0.06]">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4">
           <Reveal>
             <div>
               <span className="badge badge-green mb-2.5 text-xs">Direct Pipeline</span>
-              <h2 className="font-head font-extrabold text-3xl sm:text-4xl text-white tracking-tight">
+              <h2 className="font-head font-extrabold text-3xl sm:text-4xl text-slate-900 dark:text-white tracking-tight">
                 Active Hiring Opportunities
               </h2>
-              <p className="text-slate-400 text-sm mt-1">Get matched with top startups and global enterprises</p>
+              <p className="text-slate-600 dark:text-slate-400 text-sm mt-1">Get matched with top startups and global enterprises</p>
             </div>
           </Reveal>
           <Link to={token ? '/jobs' : '/register'} className="btn btn-ghost text-xs">
@@ -736,17 +749,17 @@ export default function LandingPage() {
                   className="card card-hover p-5 flex items-center justify-between gap-4 cursor-pointer group"
                 >
                   <div className="flex items-center gap-4 min-w-0">
-                    <div className="w-12 h-12 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-300 font-head font-bold text-lg flex-shrink-0">
+                    <div className="w-12 h-12 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-600 dark:text-indigo-300 font-head font-bold text-lg flex-shrink-0">
                       {job.company?.[0] || 'C'}
                     </div>
                     <div className="min-w-0">
-                      <p className="font-head font-bold text-sm text-white group-hover:text-indigo-400 transition-colors truncate">
+                      <p className="font-head font-bold text-sm text-slate-900 dark:text-white group-hover:text-indigo-500 transition-colors truncate">
                         {job.title}
                       </p>
-                      <p className="text-xs text-slate-400 mt-0.5">{job.company} · {job.location}</p>
+                      <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">{job.company} · {job.location}</p>
                       <div className="flex gap-1.5 mt-2 flex-wrap">
                         {job.tags?.slice(0, 3).map(tag => (
-                          <span key={tag} className="text-[10px] font-mono px-2 py-0.5 rounded-md bg-white/[0.04] text-slate-300 border border-white/[0.08]">
+                          <span key={tag} className="text-[10px] font-mono px-2 py-0.5 rounded-md bg-slate-100 dark:bg-white/[0.04] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-white/[0.08]">
                             {tag}
                           </span>
                         ))}
@@ -755,83 +768,44 @@ export default function LandingPage() {
                   </div>
 
                   <div className="text-right flex-shrink-0">
-                    <p className="text-sm font-bold text-emerald-400">{job.salary}</p>
+                    <p className="text-sm font-bold text-emerald-600 dark:text-emerald-400">{job.salary}</p>
                     <span className="badge badge-green text-[10px] mt-1">{job.type}</span>
                   </div>
                 </div>
               </Reveal>
             ) : (
-              <div key={i} className="card p-5 h-24 animate-pulse bg-white/[0.02]" />
+              <div key={i} className="card p-5 h-24 animate-pulse" />
             )
           )}
         </div>
       </section>
 
-      {/* ══ TESTIMONIALS ═════════════════════════════════════════ */}
-      <section className="py-24 px-5 sm:px-8 max-w-7xl mx-auto border-t border-white/[0.06]">
-        <div className="text-center max-w-xl mx-auto mb-14">
-          <Reveal>
-            <span className="badge badge-amber mb-3 text-xs uppercase tracking-wider">Verified Alumni</span>
-            <h2 className="font-head font-extrabold text-3xl sm:text-4xl text-white tracking-tight">
-              Trusted by Developers Worldwide
-            </h2>
-          </Reveal>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {TESTIMONIALS.map((t, i) => (
-            <Reveal key={t.name} delay={i * 0.08}>
-              <div className="card p-6 h-full flex flex-col justify-between">
-                <div>
-                  <div className="flex gap-1 mb-4 text-amber-400">
-                    {Array(t.rating).fill(null).map((_, idx) => (
-                      <Star key={idx} size={14} fill="currentColor" />
-                    ))}
-                  </div>
-                  <p className="text-slate-300 text-sm leading-relaxed mb-6 italic">"{t.text}"</p>
-                </div>
-
-                <div className="flex items-center gap-3 pt-4 border-t border-white/[0.06]">
-                  <div className="w-9 h-9 rounded-full bg-gradient-to-tr from-accent to-accent2 flex items-center justify-center font-bold text-white text-xs">
-                    {t.av}
-                  </div>
-                  <div>
-                    <p className="font-head font-bold text-sm text-white">{t.name}</p>
-                    <p className="text-xs text-slate-400">{t.role}</p>
-                  </div>
-                </div>
-              </div>
-            </Reveal>
-          ))}
-        </div>
-      </section>
-
       {/* ══ FOUNDER & ARCHITECT SECTION ══════════════════════════ */}
-      <section className="py-24 px-5 sm:px-8 max-w-5xl mx-auto border-t border-white/[0.06]">
+      <section className="py-24 px-5 sm:px-8 max-w-5xl mx-auto border-t border-slate-200 dark:border-white/[0.06]">
         <Reveal>
           <div className="text-center mb-12">
             <span className="badge badge-purple mb-3 text-xs uppercase tracking-wider">Meet the Architect</span>
-            <h2 className="font-head font-extrabold text-3xl sm:text-4xl text-white tracking-tight">
+            <h2 className="font-head font-extrabold text-3xl sm:text-4xl text-slate-900 dark:text-white tracking-tight">
               Behind the NeuralLearn Ecosystem
             </h2>
           </div>
         </Reveal>
 
         <Reveal delay={0.1}>
-          <div className="card p-8 sm:p-10 border-white/[0.12] bg-[#090d1a]/80 backdrop-blur-2xl">
+          <div className="card p-8 sm:p-10 border-slate-200 dark:border-white/[0.12] bg-white/80 dark:bg-[#090d1a]/80 backdrop-blur-2xl">
             <div className="flex flex-col md:flex-row items-center gap-8 sm:gap-12">
               <div className="relative flex-shrink-0">
                 <div className="w-48 h-56 rounded-3xl overflow-hidden border-2 border-indigo-500/40 shadow-2xl shadow-indigo-500/30">
                   <img src={founder} alt="Arpit Aware" className="w-full h-full object-cover object-top" />
                 </div>
-                <div className="absolute -bottom-3 -right-3 px-3.5 py-1.5 rounded-xl bg-[#0e1424] border border-indigo-500/40 text-[11px] font-mono text-emerald-400 font-semibold shadow-xl flex items-center gap-1.5">
+                <div className="absolute -bottom-3 -right-3 px-3.5 py-1.5 rounded-xl bg-slate-900 text-white dark:bg-[#0e1424] border border-indigo-500/40 text-[11px] font-mono text-emerald-400 font-semibold shadow-xl flex items-center gap-1.5">
                   <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" /> AI Engineer
                 </div>
               </div>
 
               <div className="flex-1 text-center md:text-left">
-                <h3 className="font-head font-extrabold text-2xl sm:text-3xl text-white mb-1">Arpit Aware</h3>
-                <p className="text-sm font-semibold text-indigo-400 mb-4">Founder, AI Engineer & Full-Stack Architect</p>
+                <h3 className="font-head font-extrabold text-2xl sm:text-3xl text-slate-900 dark:text-white mb-1">Arpit Aware</h3>
+                <p className="text-sm font-semibold text-indigo-600 dark:text-indigo-400 mb-4">Founder, AI Engineer & Full-Stack Architect</p>
 
                 <div className="flex flex-wrap gap-2 mb-5 justify-center md:justify-start">
                   {['AI Engineering', 'Python / FastAPI', 'LangChain & RAG', 'React 18 & Vite', 'Async PostgreSQL'].map(tag => (
@@ -839,7 +813,7 @@ export default function LandingPage() {
                   ))}
                 </div>
 
-                <p className="text-slate-300 text-sm leading-relaxed mb-6">
+                <p className="text-slate-600 dark:text-slate-300 text-sm leading-relaxed mb-6">
                   "I created NeuralLearn to bridge the gap between academic theory and real-world production engineering. Every module, interactive sandbox, and AI tutor on this platform is built using modern production architectures so developers master skills that top tech companies actually hire for."
                 </p>
 
@@ -871,17 +845,17 @@ export default function LandingPage() {
       </section>
 
       {/* ══ FINAL CALL TO ACTION ═════════════════════════════════ */}
-      <section className="py-28 px-5 sm:px-8 relative overflow-hidden text-center border-t border-white/[0.06]">
+      <section className="py-28 px-5 sm:px-8 relative overflow-hidden text-center border-t border-slate-200 dark:border-white/[0.06]">
         <Orb size={550} color="#6366f1" x="20%" y="10%" delay={0} duration={9} />
         <Orb size={450} color="#8b5cf6" x="55%" y="20%" delay={2} duration={8} />
 
         <div className="relative z-10 max-w-3xl mx-auto">
           <Reveal>
-            <h2 className="font-head font-extrabold text-4xl sm:text-6xl text-white tracking-tight mb-6 leading-tight">
+            <h2 className="font-head font-extrabold text-4xl sm:text-6xl text-slate-900 dark:text-white tracking-tight mb-6 leading-tight">
               Accelerate Your Career in<br />
               <span className="grad-text">Production AI Today</span>
             </h2>
-            <p className="text-slate-400 text-lg mb-10 leading-relaxed max-w-xl mx-auto">
+            <p className="text-slate-600 dark:text-slate-400 text-lg mb-10 leading-relaxed max-w-xl mx-auto">
               Join thousands of engineers building real AI systems. Zero setup required to start.
             </p>
             <div className="flex flex-wrap items-center justify-center gap-4">
@@ -903,22 +877,22 @@ export default function LandingPage() {
       </section>
 
       {/* ══ LUXURY FOOTER ════════════════════════════════════════ */}
-      <footer className="border-t border-white/[0.08] py-12 px-5 sm:px-8 bg-[#04060c]">
+      <footer className="border-t border-slate-200 dark:border-white/[0.08] py-12 px-5 sm:px-8 bg-slate-50 dark:bg-[#04060c] transition-colors">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="flex items-center gap-2.5">
             <div className="w-7 h-7 rounded-lg bg-gradient-to-tr from-accent to-accent2 flex items-center justify-center font-head font-extrabold text-white text-xs shadow-md shadow-indigo-500/30">
               N
             </div>
-            <span className="font-head font-bold text-white text-sm">NeuralLearn</span>
+            <span className="font-head font-bold text-slate-900 dark:text-white text-sm">NeuralLearn</span>
             <span className="text-slate-500 text-xs ml-2">© 2026 Developed by Arpit Aware</span>
           </div>
 
-          <div className="flex items-center gap-6 text-xs text-slate-400">
-            <Link to="/courses" className="hover:text-white transition-colors">Courses</Link>
-            <Link to="/ai-assistant" className="hover:text-white transition-colors">AI Mentor</Link>
-            <Link to="/jobs" className="hover:text-white transition-colors">Jobs</Link>
-            <Link to="/community" className="hover:text-white transition-colors">Community</Link>
-            <Link to="/about" className="hover:text-white transition-colors">About</Link>
+          <div className="flex items-center gap-6 text-xs text-slate-500 dark:text-slate-400">
+            <Link to="/courses" className="hover:text-slate-900 dark:hover:text-white transition-colors">Courses</Link>
+            <Link to="/ai-assistant" className="hover:text-slate-900 dark:hover:text-white transition-colors">AI Mentor</Link>
+            <Link to="/jobs" className="hover:text-slate-900 dark:hover:text-white transition-colors">Jobs</Link>
+            <Link to="/community" className="hover:text-slate-900 dark:hover:text-white transition-colors">Community</Link>
+            <Link to="/about" className="hover:text-slate-900 dark:hover:text-white transition-colors">About</Link>
           </div>
         </div>
       </footer>

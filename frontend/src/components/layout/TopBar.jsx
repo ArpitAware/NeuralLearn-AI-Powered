@@ -8,6 +8,7 @@ import useUIStore from '../../store/uiStore';
 import useCartStore from '../../store/cartStore';
 import { usersAPI } from '../../services/api';
 import { formatDistanceToNow } from '../common/utils';
+import ThemeToggle from '../common/ThemeToggle';
 
 const PAGE_TITLES = {
   '/dashboard':    'Neural Dashboard',
@@ -51,19 +52,19 @@ export default function TopBar() {
   const unread        = notifications.filter(n => !n.read).length;
 
   return (
-    <header className="sticky top-0 z-30 h-16 flex items-center justify-between px-6 bg-[#05070e]/80 backdrop-blur-2xl border-b border-white/[0.08] shadow-sm">
+    <header className="sticky top-0 z-30 h-16 flex items-center justify-between px-6 bg-white/80 dark:bg-[#05070e]/80 backdrop-blur-2xl border-b border-slate-200 dark:border-white/[0.08] shadow-sm transition-colors duration-300">
       {/* Left side */}
       <div className="flex items-center gap-3">
         {!sidebarOpen && (
           <button
             onClick={() => setSidebar(true)}
-            className="p-2 rounded-xl hover:bg-white/[0.08] text-slate-400 hover:text-white transition-colors"
+            className="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-white/[0.08] text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-white transition-colors"
           >
             <Menu size={18} />
           </button>
         )}
         <div className="flex items-center gap-2">
-          <h1 className="font-head font-bold text-base md:text-lg tracking-tight text-white">{title}</h1>
+          <h1 className="font-head font-bold text-base md:text-lg tracking-tight text-slate-900 dark:text-white">{title}</h1>
         </div>
 
         {/* Quick link pills */}
@@ -85,6 +86,9 @@ export default function TopBar() {
 
       {/* Right side actions */}
       <div className="flex items-center gap-2.5">
+        {/* Theme Switcher Button */}
+        <ThemeToggle />
+
         {/* Cart Button */}
         <Link
           to="/cart"
