@@ -64,7 +64,7 @@ export default function BudgetPage() {
         </div>
         <button
           onClick={() => { setEditingBudget(null); setShowModal(true); }}
-          className="flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-indigo-600 rounded-xl hover:bg-indigo-700 transition"
+          className="flex items-center gap-2 px-4 py-2 text-sm font-medium text-white btn-primary rounded-xl  transition"
         >
           <FiPlus className="w-4 h-4" /> Set Budget
         </button>
@@ -94,7 +94,7 @@ export default function BudgetPage() {
           <p className="text-gray-400 text-sm mt-1">Set a budget to start tracking your spending limits</p>
           <button
             onClick={() => setShowModal(true)}
-            className="mt-4 text-indigo-600 dark:text-indigo-400 text-sm font-medium hover:underline"
+            className="mt-4 text-accent text-sm font-medium hover:underline"
           >
             Create your first budget →
           </button>

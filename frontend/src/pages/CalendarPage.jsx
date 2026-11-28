@@ -147,7 +147,7 @@ export default function CalendarPage() {
         <div className="card p-4 sm:p-6">
           {/* Nav */}
           <div className="flex items-center justify-between mb-6">
-            <h2 className="font-head font-bold text-xl">{monthLabel}</h2>
+            <h2 className="font-head font-bold text-xl text-slate-900 dark:text-white">{monthLabel}</h2>
             <div className="flex gap-2">
               <button onClick={prevMonth} className="btn btn-ghost btn-sm btn-icon"><ChevronLeft size={16} /></button>
               <button onClick={() => setCurrent(new Date(today.getFullYear(), today.getMonth(), 1))} className="btn btn-ghost btn-sm">Today</button>
@@ -158,7 +158,7 @@ export default function CalendarPage() {
           {/* Day headers */}
           <div className="grid grid-cols-7 mb-2">
             {DAY_NAMES.map(d => (
-              <div key={d} className="text-center text-xs font-semibold text-white/30 py-2">{d}</div>
+              <div key={d} className="text-center text-xs font-semibold text-slate-400 dark:text-white/30 py-2">{d}</div>
             ))}
           </div>
 
@@ -185,7 +185,7 @@ export default function CalendarPage() {
                     ${!isToday && !isSelected && cell.current ? 'hover:bg-white/[0.04]' : ''}
                   `}
                 >
-                  <span className={`text-xs font-semibold block text-center mb-0.5 ${isToday ? 'text-white' : 'text-white/70'}`}>
+                  <span className={`text-xs font-semibold block text-center mb-0.5 ${isToday ? 'text-white' : 'text-slate-700 dark:text-white/70'}`}>
                     {cell.day}
                   </span>
                   <div className="space-y-0.5">
@@ -193,7 +193,7 @@ export default function CalendarPage() {
                       <div key={e.id} className="w-full h-1 rounded-full" style={{ background: e.color }} />
                     ))}
                     {eventsOnDay.length > 2 && (
-                      <div className="text-[9px] text-white/40 text-center">+{eventsOnDay.length - 2}</div>
+                      <div className="text-[9px] text-slate-500 dark:text-white/40 text-center">+{eventsOnDay.length - 2}</div>
                     )}
                   </div>
                 </motion.div>
@@ -210,7 +210,7 @@ export default function CalendarPage() {
               className="card p-5"
             >
               <div className="flex items-center justify-between mb-4 flex-wrap gap-2">
-                <h3 className="font-head font-bold text-sm">
+                <h3 className="font-head font-bold text-sm text-slate-900 dark:text-white">
                   {new Date(selected + 'T00:00:00').toLocaleDateString('default', { weekday: 'long', month: 'long', day: 'numeric' })}
                 </h3>
                 <div className="flex gap-2">
@@ -224,7 +224,7 @@ export default function CalendarPage() {
                 </div>
               </div>
               {(events[selected] || []).length === 0 ? (
-                <p className="text-white/30 text-sm text-center py-4">No events. Click "Add Event" to create one.</p>
+                <p className="text-slate-400 dark:text-white/30 text-sm text-center py-4">No events. Click "Add Event" to create one.</p>
               ) : (
                 <div className="space-y-2">
                   {(events[selected] || []).map(e => {
@@ -234,13 +234,13 @@ export default function CalendarPage() {
                         <div className="w-2 h-2 rounded-full flex-shrink-0" style={{ background: e.color }} />
                         <div className="flex-1 min-w-0">
                           <p className={`text-sm font-semibold ${style.text} truncate`}>{e.title}</p>
-                          <p className="text-xs text-white/40 mt-0.5 flex items-center gap-1">
+                          <p className="text-xs text-slate-500 dark:text-white/40 mt-0.5 flex items-center gap-1">
                             <Clock size={10} />{e.time}
                           </p>
                         </div>
                         <button
                           onClick={() => removeEvent(selected, e.id)}
-                          className="text-white/20 hover:text-red-400 transition-colors flex-shrink-0"
+                          className="text-slate-400 dark:text-white/20 hover:text-red-400 transition-colors flex-shrink-0"
                         >
                           <X size={13} />
                         </button>
@@ -261,8 +261,8 @@ export default function CalendarPage() {
               className="card p-5"
             >
               <div className="flex items-center justify-between mb-4">
-                <h3 className="font-head font-bold text-sm">New Event</h3>
-                <button onClick={() => setShowForm(false)} className="text-white/30 hover:text-white"><X size={15} /></button>
+                <h3 className="font-head font-bold text-sm text-slate-900 dark:text-white">New Event</h3>
+                <button onClick={() => setShowForm(false)} className="text-slate-400 dark:text-white/30 hover:text-slate-700 dark:hover:text-white"><X size={15} /></button>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
                 <div className="sm:col-span-2">
@@ -304,7 +304,7 @@ export default function CalendarPage() {
                     style={{ appearance: 'none' }}
                   >
                     {Object.keys(TYPE_STYLES).map(t => (
-                      <option key={t} value={t} style={{ background: '#0c0c18', textTransform: 'capitalize' }}>{t}</option>
+                      <option key={t} value={t} style={{ textTransform: 'capitalize' }}>{t}</option>
                     ))}
                   </select>
                 </div>
@@ -327,7 +327,7 @@ export default function CalendarPage() {
       {/* SIDEBAR */}
       <div className="space-y-4">
         <div className="flex items-center justify-between">
-          <h3 className="font-head font-bold text-sm">Upcoming Events</h3>
+          <h3 className="font-head font-bold text-sm text-slate-900 dark:text-white">Upcoming Events</h3>
           <button onClick={() => setShowForm(true)} className="btn btn-primary btn-sm">
             <Plus size={13} /> Add
           </button>
@@ -336,8 +336,8 @@ export default function CalendarPage() {
         <div className="space-y-2">
           {upcomingAll.length === 0 ? (
             <div className="card p-6 text-center">
-              <Calendar size={28} className="text-white/20 mx-auto mb-2" />
-              <p className="text-white/30 text-sm">No upcoming events</p>
+              <Calendar size={28} className="text-slate-300 dark:text-white/20 mx-auto mb-2" />
+              <p className="text-slate-400 dark:text-white/30 text-sm">No upcoming events</p>
               <button onClick={() => setShowForm(true)} className="btn btn-ghost btn-sm mt-3">
                 <Plus size={13} /> Add your first event
               </button>
@@ -355,7 +355,7 @@ export default function CalendarPage() {
                   style={{ borderLeftColor: e.color }}
                 >
                   <p className={`font-semibold text-sm mb-1 ${style.text}`}>{e.title}</p>
-                  <div className="flex items-center gap-3 text-xs text-white/40">
+                  <div className="flex items-center gap-3 text-xs text-slate-500 dark:text-white/40">
                     <span>
                       {new Date(e.date + 'T00:00:00').toLocaleDateString('default', { month: 'short', day: 'numeric' })}
                     </span>
@@ -377,9 +377,9 @@ export default function CalendarPage() {
               ['Live Sessions', thisMonthLive],
               ['Deadlines',    thisMonthDeadlines],
             ].map(([l, v]) => (
-              <div key={l} className="bg-white/[0.03] rounded-xl p-3 text-center">
+              <div key={l} className="bg-slate-100 dark:bg-white/[0.03] rounded-xl p-3 text-center">
                 <p className="font-head font-black text-xl text-accent">{v}</p>
-                <p className="text-[10px] text-white/30 mt-0.5">{l}</p>
+                <p className="text-[10px] text-slate-400 dark:text-white/30 mt-0.5">{l}</p>
               </div>
             ))}
           </div>

@@ -79,9 +79,9 @@ export default function CoursePlayerPage() {
   };
 
   return (
-    <div className="fixed inset-0 bg-bg flex flex-col z-50">
+    <div className="fixed inset-0 bg-white dark:bg-bg flex flex-col z-50 text-slate-900 dark:text-white">
       {/* TOP BAR */}
-      <div className="flex items-center gap-4 h-14 px-4 bg-bg2 border-b border-white/[0.06] flex-shrink-0">
+      <div className="flex items-center gap-4 h-14 px-4 bg-slate-50 dark:bg-bg2 border-b border-slate-200 dark:border-white/[0.06] flex-shrink-0">
         <button onClick={() => navigate(`/courses/${slug}`)} className="flex items-center gap-1.5 text-white/50 hover:text-white text-sm transition-colors">
           <ChevronLeft size={16} /> Back
         </button>
@@ -123,7 +123,7 @@ export default function CoursePlayerPage() {
           </div>
 
           {/* Controls */}
-          <div className="flex items-center justify-between px-6 py-3 bg-bg2 border-t border-white/[0.06] flex-shrink-0">
+          <div className="flex items-center justify-between px-6 py-3 bg-slate-50 dark:bg-bg2 border-t border-slate-200 dark:border-white/[0.06] flex-shrink-0">
             <button onClick={prevLesson} className="btn btn-ghost btn-sm">← Prev</button>
             <div className="flex items-center gap-3">
               <h2 className="font-semibold text-sm hidden sm:block">{activeLesson?.title}</h2>
@@ -139,14 +139,14 @@ export default function CoursePlayerPage() {
           </div>
 
           {/* Tabs */}
-          <div className="bg-bg2 border-t border-white/[0.06]">
+          <div className="bg-slate-50 dark:bg-bg2 border-t border-slate-200 dark:border-white/[0.06]">
             <div className="flex gap-0 px-4 pt-2">
               {[
                 { id: 'content', label: 'Overview', icon: FileText },
                 { id: 'notes',   label: 'Notes',    icon: MessageSquare },
               ].map(t => (
                 <button key={t.id} onClick={() => setTab(t.id)}
-                  className={`flex items-center gap-1.5 px-4 py-2.5 text-xs font-medium border-b-2 transition-colors ${tab === t.id ? 'border-accent text-accent' : 'border-transparent text-white/40 hover:text-white'}`}>
+                  className={`flex items-center gap-1.5 px-4 py-2.5 text-xs font-medium border-b-2 transition-colors ${tab === t.id ? 'border-accent text-accent' : 'border-transparent text-slate-400 dark:text-white/40 hover:text-slate-900 dark:hover:text-white'}`}>
                   <t.icon size={13} />{t.label}
                 </button>
               ))}
@@ -155,7 +155,7 @@ export default function CoursePlayerPage() {
               {tab === 'content' && (
                 <div>
                   <h3 className="font-head font-bold text-sm mb-2">{activeLesson?.title}</h3>
-                  <p className="text-xs text-white/40 leading-relaxed">{activeLesson?.content || 'No additional content for this lesson.'}</p>
+                  <p className="text-xs text-slate-500 dark:text-white/40 leading-relaxed">{activeLesson?.content || 'No additional content for this lesson.'}</p>
                 </div>
               )}
               {tab === 'notes' && (
@@ -182,24 +182,24 @@ export default function CoursePlayerPage() {
             <motion.div
               initial={{ width: 0 }} animate={{ width: 320 }} exit={{ width: 0 }}
               transition={{ type: 'spring', stiffness: 300, damping: 30 }}
-              className="bg-bg2 border-l border-white/[0.06] flex flex-col overflow-hidden flex-shrink-0"
+              className="bg-slate-50 dark:bg-bg2 border-l border-slate-200 dark:border-white/[0.06] flex flex-col overflow-hidden flex-shrink-0"
             >
-              <div className="flex items-center justify-between px-4 py-3 border-b border-white/[0.06]">
+              <div className="flex items-center justify-between px-4 py-3 border-b border-slate-200 dark:border-white/[0.06]">
                 <p className="font-head font-bold text-sm">Course Content</p>
-                <button onClick={() => setSidebarOpen(false)} className="text-white/30 hover:text-white"><X size={15} /></button>
+                <button onClick={() => setSidebarOpen(false)} className="text-slate-400 dark:text-white/30 hover:text-slate-900 dark:hover:text-white"><X size={15} /></button>
               </div>
               <div className="flex-1 overflow-y-auto">
                 {course.sections?.map((section, si) => (
-                  <div key={si} className="border-b border-white/[0.04]">
+                  <div key={si} className="border-b border-slate-100 dark:border-white/[0.04]">
                     <button
                       onClick={() => setOpenSections(prev => prev.includes(si) ? prev.filter(x => x !== si) : [...prev, si])}
-                      className="w-full flex items-center justify-between px-4 py-3 hover:bg-white/[0.02] transition-colors text-left"
+                      className="w-full flex items-center justify-between px-4 py-3 hover:bg-slate-100 dark:hover:bg-white/[0.02] transition-colors text-left"
                     >
                       <div>
-                        <p className="text-xs font-semibold text-white/80">{section.title}</p>
-                        <p className="text-[10px] text-white/30 mt-0.5">{section.lessons.length} lessons</p>
+                        <p className="text-xs font-semibold text-slate-800 dark:text-white/80">{section.title}</p>
+                        <p className="text-[10px] text-slate-400 dark:text-white/30 mt-0.5">{section.lessons.length} lessons</p>
                       </div>
-                      {openSections.includes(si) ? <ChevronUp size={13} className="text-white/30 flex-shrink-0" /> : <ChevronDown size={13} className="text-white/30 flex-shrink-0" />}
+                      {openSections.includes(si) ? <ChevronUp size={13} className="text-slate-400 dark:text-white/30 flex-shrink-0" /> : <ChevronDown size={13} className="text-slate-400 dark:text-white/30 flex-shrink-0" />}
                     </button>
                     {openSections.includes(si) && section.lessons.map((lesson, li) => {
                       const isDone    = completed.has(String(lesson._id));
@@ -208,13 +208,13 @@ export default function CoursePlayerPage() {
                         <button
                           key={li}
                           onClick={() => handleLessonClick(lesson)}
-                          className={`w-full flex items-center gap-3 px-4 py-2.5 text-left border-t border-white/[0.02] hover:bg-white/[0.04] transition-colors ${isActive ? 'bg-accent/10 border-l-2 border-l-accent' : ''}`}
+                          className={`w-full flex items-center gap-3 px-4 py-2.5 text-left border-t border-white/[0.02] hover:bg-slate-100 dark:hover:bg-white/[0.04] transition-colors ${isActive ? 'bg-accent/10 border-l-2 border-l-accent' : ''}`}
                         >
                           <div className={`w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0 ${isDone ? 'bg-emerald-500/25 text-emerald-400' : isActive ? 'bg-accent/20 text-accent' : 'bg-white/[0.06] text-white/20'}`}>
                             {isDone ? <CheckCircle2 size={11} /> : <Play size={9} />}
                           </div>
-                          <p className={`text-[11px] leading-snug flex-1 truncate ${isActive ? 'text-white' : 'text-white/50'}`}>{lesson.title}</p>
-                          <span className="text-[10px] text-white/20 flex-shrink-0">{lesson.duration}</span>
+                          <p className={`text-[11px] leading-snug flex-1 truncate ${isActive ? 'text-white' : 'text-slate-600 dark:text-white/50'}`}>{lesson.title}</p>
+                          <span className="text-[10px] text-slate-400 dark:text-white/20 flex-shrink-0">{lesson.duration}</span>
                         </button>
                       );
                     })}

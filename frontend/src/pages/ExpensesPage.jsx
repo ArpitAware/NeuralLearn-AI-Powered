@@ -76,7 +76,7 @@ export default function ExpensesPage() {
           </button>
           <button
             onClick={handleOpenAdd}
-            className="flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-indigo-600 rounded-xl hover:bg-indigo-700 transition"
+            className="flex items-center gap-2 px-4 py-2 text-sm font-medium text-white btn-primary rounded-xl  transition"
           >
             <FiPlus className="w-4 h-4" /> Add Expense
           </button>
