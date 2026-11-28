@@ -2,7 +2,8 @@ import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
   Play, Radio, Users, ChevronDown, Search, Video, MoreVertical, 
-  ArrowRight, Sparkles, ExternalLink, Moon, Sun, CheckCircle2 
+  ArrowRight, Sparkles, ExternalLink, Moon, Sun, CheckCircle2,
+  Terminal, Cpu, Code2, Bot, Layers
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import useThemeStore from '../../store/themeStore';
@@ -10,20 +11,19 @@ import useThemeStore from '../../store/themeStore';
 export default function LuxuryShowcaseSection() {
   const { theme, toggleTheme } = useThemeStore();
   const isDark = theme === 'dark';
-  const [activeMenu, setActiveMenu] = useState('Running');
-  const [activeCard, setActiveCard] = useState(1);
+  const [activeMenu, setActiveMenu] = useState('Cohorts');
 
   return (
     <section className="relative py-12 px-3 sm:px-6 max-w-7xl mx-auto transition-colors duration-300">
       {/* ── TOP MONOSPACE COORDINATES HEADER ── */}
       <div className="flex items-center justify-between text-[11px] font-mono tracking-widest uppercase mb-4 px-3 text-slate-500 dark:text-slate-400">
         <div className="flex items-center gap-3">
-          <span>[ AN AWARD - WINNING</span>
-          <span className="hidden sm:inline-block">LOCAL PERFORMANCE DUO & AI ARCHITECTURE ]</span>
+          <span>[ NEURALLEARN PLATFORM</span>
+          <span className="hidden sm:inline-block">AUTONOMOUS AI ECOSYSTEM & FASTAPI ENGINE ]</span>
         </div>
         <div className="flex items-center gap-4">
-          <span className="hidden sm:inline-block tracking-widest">2025 EDITION</span>
-          <span>2025</span>
+          <span className="hidden sm:inline-block tracking-widest">PRODUCTION GRADE</span>
+          <span>v2.4 // 2025</span>
         </div>
       </div>
 
@@ -48,19 +48,19 @@ export default function LuxuryShowcaseSection() {
           isDark ? 'border-white/60' : 'border-slate-800'
         }`} />
 
-        {/* ── INTERNAL NAVIGATION BAR (MATCHING REFERENCE) ── */}
+        {/* ── INTERNAL NAVIGATION BAR ── */}
         <div className="flex items-center justify-between gap-4 pb-6 border-b border-black/5 dark:border-white/[0.06]">
           {/* Logo Geometric Symbol */}
           <div className="flex items-center gap-2.5">
             <div className={`w-9 h-9 rounded-2xl flex items-center justify-center font-head font-extrabold text-base shadow-sm transition-colors ${
               isDark 
-                ? 'bg-gradient-to-tr from-white via-slate-200 to-slate-400 text-black' 
-                : 'bg-slate-900 text-white'
+                ? 'bg-gradient-to-tr from-indigo-500 via-purple-500 to-cyan-400 text-white' 
+                : 'bg-indigo-600 text-white'
             }`}>
-              ▲
+              <Bot size={18} />
             </div>
             <div className="hidden sm:block">
-              <span className="font-head font-bold text-sm tracking-tight text-slate-900 dark:text-white">NeuralStudio</span>
+              <span className="font-head font-bold text-sm tracking-tight text-slate-900 dark:text-white">NeuralHub</span>
             </div>
           </div>
 
@@ -68,27 +68,26 @@ export default function LuxuryShowcaseSection() {
           <div className={`hidden md:flex items-center gap-1 p-1 rounded-full text-xs font-medium transition-colors ${
             isDark ? 'bg-black/40 border border-white/[0.08]' : 'bg-slate-100 border border-slate-200'
           }`}>
-            <button className="px-4 py-1.5 rounded-full text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors">
-              Social Club
-            </button>
+            <Link to="/courses" className="px-4 py-1.5 rounded-full text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors">
+              AI Courses
+            </Link>
             <button 
-              onClick={() => setActiveMenu('Running')}
+              onClick={() => setActiveMenu(activeMenu === 'Cohorts' ? 'All' : 'Cohorts')}
               className={`flex items-center gap-1 px-4 py-1.5 rounded-full font-semibold transition-all shadow-sm ${
                 isDark 
                   ? 'bg-[#21242d] text-white border border-white/10' 
                   : 'bg-white text-slate-900 border border-slate-200'
               }`}
             >
-              <span>Running</span>
+              <span>Live Cohorts</span>
               <ChevronDown size={12} className="opacity-60" />
             </button>
-            <button className="px-4 py-1.5 rounded-full text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors">
-              Application
-            </button>
-            <button className="flex items-center gap-1 px-4 py-1.5 rounded-full text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors">
-              <span>Pricing</span>
-              <ChevronDown size={12} className="opacity-60" />
-            </button>
+            <Link to="/community" className="px-4 py-1.5 rounded-full text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors">
+              Community Feed
+            </Link>
+            <Link to="/jobs" className="px-4 py-1.5 rounded-full text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors">
+              AI Career Portal
+            </Link>
           </div>
 
           {/* Right Action Cluster */}
@@ -105,15 +104,16 @@ export default function LuxuryShowcaseSection() {
               Open App
             </Link>
 
-            {/* Quick Live Trigger */}
-            <button 
-              type="button"
+            {/* AI Assistant Quick Trigger */}
+            <Link 
+              to="/chatbot"
+              title="Launch Neural-RAG Assistant"
               className={`w-9 h-9 rounded-full flex items-center justify-center transition-colors border ${
                 isDark ? 'bg-white/[0.04] border-white/10 text-white/70 hover:text-white' : 'bg-slate-100 border-slate-200 text-slate-700 hover:text-slate-900'
               }`}
             >
-              <Video size={14} />
-            </button>
+              <Sparkles size={14} className="text-indigo-400" />
+            </Link>
 
             {/* Theme Toggle Button */}
             <button
@@ -136,7 +136,7 @@ export default function LuxuryShowcaseSection() {
               </motion.div>
             </button>
 
-            {/* Avatar Pill */}
+            {/* Demo Avatar Pill */}
             <Link to="/profile" className="flex items-center">
               <img
                 src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=80"
@@ -153,46 +153,41 @@ export default function LuxuryShowcaseSection() {
           <div className="flex items-center gap-3">
             <div className="flex items-center gap-2">
               <span className="relative flex h-2.5 w-2.5">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75" />
-                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-red-500" />
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500" />
               </span>
               <span className="font-head font-semibold text-sm text-slate-900 dark:text-white">
-                Live Channels (5)
+                Live Cohorts & AI Labs (4 Active)
               </span>
             </div>
             <span className="text-slate-400 dark:text-slate-500 text-xs font-mono">
-              Saturday, May, 2024
+              Real-time Inference Clusters
             </span>
           </div>
 
           {/* Right Filter & Search */}
           <div className="flex items-center gap-2">
-            <button className={`flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium border transition-colors ${
+            <div className={`flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium border transition-colors ${
               isDark 
                 ? 'bg-white/[0.04] border-white/10 text-white/80' 
                 : 'bg-slate-100 border-slate-200 text-slate-700'
             }`}>
-              <img
-                src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=60&auto=format&fit=crop&q=80"
-                alt=""
-                className="w-4 h-4 rounded-full object-cover"
-              />
-              <span>Live channels</span>
-              <ChevronDown size={12} className="opacity-60" />
-            </button>
+              <span className="w-2 h-2 rounded-full bg-indigo-400" />
+              <span>AI/ML Engineering</span>
+            </div>
 
-            <button className={`p-2 rounded-full border transition-colors ${
-              isDark ? 'bg-white/[0.04] border-white/10 text-white/70' : 'bg-slate-100 border-slate-200 text-slate-700'
+            <Link to="/courses" className={`p-2 rounded-full border transition-colors ${
+              isDark ? 'bg-white/[0.04] border-white/10 text-white/70 hover:text-white' : 'bg-slate-100 border-slate-200 text-slate-700 hover:text-slate-900'
             }`}>
               <Search size={13} />
-            </button>
+            </Link>
           </div>
         </div>
 
-        {/* ── SIGNATURE HORIZONTAL SHOWCASE CAROUSEL (MATCHING EXACT REFERENCE) ── */}
+        {/* ── SIGNATURE HORIZONTAL SHOWCASE CAROUSEL ── */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-5 pt-2 items-stretch">
           
-          {/* ════ CARD 1: TECHNICAL DISCUSSION CARD (Matte Solid) ════ */}
+          {/* ════ CARD 1: TECHNICAL COMMUNITY & ARCHITECTURE DISCUSSION ════ */}
           <motion.div
             whileHover={{ y: -4 }}
             transition={{ duration: 0.2 }}
@@ -202,17 +197,17 @@ export default function LuxuryShowcaseSection() {
                 : 'bg-white border-slate-200/90 text-slate-900 shadow-lg shadow-slate-200/50'
             }`}
           >
-            {/* Top row: Crescent icon + GROUPS AND FORUMS pill */}
+            {/* Top row: Architecture icon + Pill */}
             <div className="flex items-center justify-between mb-8">
-              <div className="w-8 h-8 rounded-full flex items-center justify-center text-lg">
-                <span className="opacity-90">◐</span>
+              <div className="w-8 h-8 rounded-full flex items-center justify-center text-lg bg-indigo-500/10 text-indigo-400">
+                <Cpu size={16} />
               </div>
               <span className={`px-3 py-1 rounded-full text-[10px] font-mono tracking-wider font-semibold border ${
                 isDark 
                   ? 'bg-white/[0.04] border-white/10 text-slate-300' 
                   : 'bg-slate-100 border-slate-200 text-slate-600'
               }`}>
-                GROUPS AND FORUMS
+                ENGINEERING FORUM
               </span>
             </div>
 
@@ -222,30 +217,31 @@ export default function LuxuryShowcaseSection() {
               <div className="flex items-center -space-x-2 mb-4">
                 <img
                   src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=80&auto=format&fit=crop&q=80"
-                  alt=""
+                  alt="Engineer"
                   className={`w-7 h-7 rounded-full object-cover border-2 ${isDark ? 'border-[#15171e]' : 'border-white'}`}
                 />
                 <img
                   src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&auto=format&fit=crop&q=80"
-                  alt=""
+                  alt="Engineer"
                   className={`w-7 h-7 rounded-full object-cover border-2 ${isDark ? 'border-[#15171e]' : 'border-white'}`}
                 />
                 <img
                   src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=80&auto=format&fit=crop&q=80"
-                  alt=""
+                  alt="Engineer"
                   className={`w-7 h-7 rounded-full object-cover border-2 ${isDark ? 'border-[#15171e]' : 'border-white'}`}
                 />
+                <span className="text-[11px] font-mono font-bold text-slate-400 pl-3">+1.4k active</span>
               </div>
 
               {/* Category indicator */}
-              <div className="flex items-center gap-1.5 text-[11px] font-mono font-semibold tracking-wider text-slate-400 uppercase mb-2">
+              <div className="flex items-center gap-1.5 text-[11px] font-mono font-semibold tracking-wider text-indigo-400 uppercase mb-2">
                 <span>◎</span>
-                <span>DISCUSSION</span>
+                <span>SYSTEM DESIGN & AGENT SWARMS</span>
               </div>
 
               {/* Title */}
               <h3 className="font-head font-extrabold text-2xl sm:text-3xl leading-tight tracking-tight mb-6">
-                The Evolution of Hip-Hop & Deep Audio Synthesis
+                Architecting Multi-Agent Swarms with LangGraph & FastAPI
               </h3>
             </div>
 
@@ -256,14 +252,14 @@ export default function LuxuryShowcaseSection() {
                   ? 'bg-white/[0.04] border-white/10 text-slate-300' 
                   : 'bg-slate-100 border-slate-200 text-slate-700'
               }`}>
-                3.9m Followers
+                5.8k Discussion Posts
               </span>
 
               <Link
                 to="/community"
                 className={`px-4 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1.5 transition-colors ${
                   isDark 
-                    ? 'bg-white/10 hover:bg-white/20 text-white' 
+                    ? 'bg-indigo-600 hover:bg-indigo-500 text-white' 
                     : 'bg-slate-900 hover:bg-black text-white'
                 }`}
               >
@@ -273,7 +269,7 @@ export default function LuxuryShowcaseSection() {
             </div>
           </motion.div>
 
-          {/* ════ CARD 2: HERO LIVE PERFORMANCE PHOTO CARD ════ */}
+          {/* ════ CARD 2: HERO LIVE AI MASTERCLASS ════ */}
           <motion.div
             whileHover={{ y: -4 }}
             transition={{ duration: 0.2 }}
@@ -282,37 +278,40 @@ export default function LuxuryShowcaseSection() {
             {/* Background Full Bleed Imagery */}
             <div className="absolute inset-0">
               <img
-                src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=800&auto=format&fit=crop&q=80"
-                alt="Masterclass Mentor"
+                src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&auto=format&fit=crop&q=80"
+                alt="AI Masterclass"
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-black/30" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/40 to-black/30" />
             </div>
 
             {/* Top Floating Badges */}
             <div className="relative z-10 flex items-center justify-between">
               <span className="flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold text-white bg-red-600/90 backdrop-blur-md shadow-lg shadow-red-600/30">
                 <span className="w-2 h-2 rounded-full bg-white animate-pulse" />
-                LIVE
+                LIVE WORKSHOP
               </span>
 
               <span className="px-3 py-1 rounded-full text-[11px] font-medium text-white/90 bg-black/50 backdrop-blur-md border border-white/20">
-                2.9m Followers
+                12.4k Learners
               </span>
             </div>
 
             {/* Bottom Caption Overlay */}
             <div className="relative z-10">
+              <span className="text-[10px] font-mono tracking-widest uppercase font-bold text-cyan-300 block mb-1">
+                INSTRUCTOR SPOTLIGHT // AI RESEARCH
+              </span>
               <h4 className="font-head font-extrabold text-2xl text-white tracking-tight mb-1">
-                DJ Kelin, lessons
+                Dr. Sarah Chen, Ph.D.
               </h4>
-              <p className="text-white/70 text-sm font-medium">
-                for aspiring DJs & Neural Producers
+              <p className="text-white/80 text-sm font-medium">
+                Deep Dive into Quantized LLMs, LoRA & TensorRT-LLM Inference
               </p>
             </div>
           </motion.div>
 
-          {/* ════ CARD 3: CONCERT / LIVE WORKSHOP GRAPHIC CARD ════ */}
+          {/* ════ CARD 3: INTERACTIVE AI LAB & GPU CLUSTER BENCHMARK ════ */}
           <motion.div
             whileHover={{ y: -4 }}
             transition={{ duration: 0.2 }}
@@ -321,45 +320,46 @@ export default function LuxuryShowcaseSection() {
             {/* Background Image */}
             <div className="absolute inset-0">
               <img
-                src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=800&auto=format&fit=crop&q=80"
-                alt="Event Performance"
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 filter brightness-95"
+                src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=800&auto=format&fit=crop&q=80"
+                alt="Interactive AI Lab"
+                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 filter brightness-90"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/35 to-black/30" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/40 to-black/30" />
             </div>
 
             {/* Top Badges */}
             <div className="relative z-10 flex items-center justify-between">
-              <span className="w-8 h-8 rounded-full flex items-center justify-center bg-black/50 backdrop-blur-md border border-white/20 text-white text-xs">
-                📹
+              <span className="flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold text-white bg-indigo-600/90 backdrop-blur-md border border-indigo-400/30">
+                <Terminal size={12} />
+                AI SANDBOX
               </span>
 
               <span className="px-3 py-1 rounded-full text-[11px] font-medium text-white/90 bg-black/50 backdrop-blur-md border border-white/20">
-                1.6m Followers
+                Cloud GPU
               </span>
             </div>
 
             {/* Middle & Bottom Info */}
             <div className="relative z-10">
-              <span className="text-[10px] font-mono tracking-widest uppercase font-bold text-white/80 block mb-1">
-                CONCERT TICKETS // LIVE LAB
+              <span className="text-[10px] font-mono tracking-widest uppercase font-bold text-amber-300 block mb-1">
+                AUTONOMOUS BENCHMARK // LAB v2.4
               </span>
 
               <h4 className="font-head font-extrabold text-2xl text-white tracking-tight leading-tight mb-2">
-                15 June<br />
-                Local Performance
+                Production AI Agent<br />
+                Evaluation Sandbox
               </h4>
 
               <div className="flex items-center justify-between pt-2">
-                <span className="text-xs text-white/60 font-mono flex items-center gap-1">
-                  <span>◎</span> LOCATION
+                <span className="text-xs text-white/70 font-mono flex items-center gap-1">
+                  <span>◎</span> ZERO-SHOT EVAL
                 </span>
 
                 <Link
                   to="/courses"
                   className="px-4 py-1.5 rounded-full text-xs font-semibold bg-white/20 hover:bg-white text-white hover:text-black backdrop-blur-md transition-all flex items-center gap-1"
                 >
-                  <span>Join</span>
+                  <span>Explore Lab</span>
                   <span>›</span>
                 </Link>
               </div>
