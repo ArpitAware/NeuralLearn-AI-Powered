@@ -22,8 +22,7 @@ export default function LuxuryShowcaseSection() {
           <span className="hidden sm:inline-block">AUTONOMOUS AI ECOSYSTEM & FASTAPI ENGINE ]</span>
         </div>
         <div className="flex items-center gap-4">
-          <span className="hidden sm:inline-block tracking-widest">PRODUCTION GRADE</span>
-          <span>v2.4 // 2025</span>
+          <span className="tracking-widest">PRODUCTION GRADE</span>
         </div>
       </div>
 
