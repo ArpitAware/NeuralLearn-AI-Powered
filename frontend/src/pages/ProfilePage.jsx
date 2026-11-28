@@ -74,8 +74,8 @@ export default function ProfilePage() {
           </button>
         </div>
         <div>
-          <h1 className="font-head font-black text-xl">{user?.name}</h1>
-          <p className="text-white/40 text-sm">{user?.email}</p>
+          <h1 className="font-head font-black text-xl text-slate-900 dark:text-white">{user?.name}</h1>
+          <p className="text-slate-500 dark:text-white/40 text-sm">{user?.email}</p>
           <div className="flex items-center gap-2 mt-1">
             <span className={`badge ${user?.role === 'admin' ? 'badge-red' : user?.role === 'instructor' ? 'badge-amber' : 'badge-blue'} capitalize`}>
               {user?.role}
@@ -86,7 +86,7 @@ export default function ProfilePage() {
       </div>
 
       {/* Tabs */}
-      <div className="flex gap-1 bg-white/[0.03] rounded-2xl p-1 mb-6 w-fit">
+      <div className="flex gap-1 bg-slate-100 dark:bg-white/[0.03] rounded-2xl p-1 mb-6 w-fit">
         {TABS.map(t => (
           <button key={t.id} onClick={() => setTab(t.id)} className={`tab ${tab === t.id ? 'active' : ''}`}>{t.label}</button>
         ))}
@@ -133,7 +133,7 @@ export default function ProfilePage() {
                 ['Role',      user?.role || 'student'],
                 ['Member',    'Since 2025'],
               ].map(([l, v]) => (
-                <div key={l} className="bg-white/[0.03] rounded-xl p-4 text-center">
+                <div key={l} className="bg-black/[0.03] dark:bg-white/[0.03] rounded-xl p-4 text-center">
                   <p className="font-head font-black text-lg text-accent capitalize">{v}</p>
                   <p className="text-xs text-white/30 mt-0.5">{l}</p>
                 </div>
@@ -205,7 +205,7 @@ export default function ProfilePage() {
 
           <div className="card p-6">
             <SectionHeader title="Sessions" className="mb-4" />
-            <div className="flex items-center gap-3 p-4 bg-white/[0.03] rounded-xl mb-3">
+            <div className="flex items-center gap-3 p-4 bg-black/[0.03] dark:bg-white/[0.03] rounded-xl mb-3">
               <div className="w-10 h-10 rounded-xl bg-accent/15 flex items-center justify-center flex-shrink-0">
                 <Shield size={18} className="text-accent" />
               </div>
@@ -242,7 +242,7 @@ export default function ProfilePage() {
             { key: 'weeklyDigest',   label: 'Weekly Digest',           desc: 'Summary of your weekly learning progress' },
             { key: 'promotions',     label: 'Promotions & Offers',     desc: 'Course deals and platform announcements' },
           ].map(({ key, label, desc }) => (
-            <div key={key} className="flex items-center justify-between py-2 border-b border-white/[0.04] last:border-0">
+            <div key={key} className="flex items-center justify-between py-2 border-b border-slate-100 dark:border-white/[0.04] last:border-0">
               <div>
                 <p className="text-sm font-medium">{label}</p>
                 <p className="text-xs text-white/40 mt-0.5">{desc}</p>

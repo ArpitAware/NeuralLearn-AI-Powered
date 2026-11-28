@@ -48,7 +48,7 @@ export default function PostDetailPage() {
   return (
     <div className="max-w-2xl mx-auto pb-10">
       {/* Back */}
-      <button onClick={() => navigate('/community')} className="flex items-center gap-2 text-white/40 hover:text-white text-sm mb-6 transition-colors">
+      <button onClick={() => navigate('/community')} className="flex items-center gap-2 text-slate-500 dark:text-white/40 hover:text-slate-900 dark:hover:text-white text-sm mb-6 transition-colors">
         <ArrowLeft size={16} /> Back to Community
       </button>
 
@@ -65,7 +65,7 @@ export default function PostDetailPage() {
           )}
           <div className="flex-1 min-w-0">
             <div className="flex items-center gap-2 flex-wrap">
-              <span className="font-semibold text-sm">{post.author?.name}</span>
+              <span className="font-semibold text-sm text-slate-900 dark:text-white">{post.author?.name}</span>
               {post.author?.role === 'instructor' && <Badge variant="amber">Instructor</Badge>}
               {post.author?.role === 'admin'      && <Badge variant="red">Admin</Badge>}
             </div>
@@ -82,7 +82,7 @@ export default function PostDetailPage() {
         </div>
 
         {/* Content */}
-        <h1 className="font-head font-black text-2xl leading-tight mb-4">{post.title}</h1>
+        <h1 className="font-head font-black text-2xl leading-tight mb-4 text-slate-900 dark:text-white">{post.title}</h1>
         <p className="text-white/70 leading-relaxed mb-5 whitespace-pre-wrap">{post.content}</p>
 
         {/* Tags */}
@@ -93,7 +93,7 @@ export default function PostDetailPage() {
         )}
 
         {/* Actions */}
-        <div className="flex items-center gap-4 pt-4 border-t border-white/[0.06]">
+        <div className="flex items-center gap-4 pt-4 border-t border-slate-200 dark:border-white/[0.06]">
           <button
             onClick={() => likeMut.mutate()}
             className={`flex items-center gap-2 text-sm transition-colors ${isLiked ? 'text-red-400' : 'text-white/40 hover:text-red-400'}`}
@@ -120,7 +120,7 @@ export default function PostDetailPage() {
 
       {/* Add comment */}
       <div className="card p-5 mb-4">
-        <h3 className="font-head font-bold text-sm mb-4">Leave a Comment</h3>
+        <h3 className="font-head font-bold text-sm mb-4 text-slate-900 dark:text-white">Leave a Comment</h3>
         <div className="flex gap-3">
           <div className="w-8 h-8 rounded-full bg-gradient-to-br from-accent to-accent2 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-1">
             {initials}
@@ -148,7 +148,7 @@ export default function PostDetailPage() {
 
       {/* Comments */}
       <div className="space-y-3">
-        <h3 className="font-head font-bold text-sm text-white/60">{post.comments?.length || 0} Comments</h3>
+        <h3 className="font-head font-bold text-sm text-slate-500 dark:text-white/60">{post.comments?.length || 0} Comments</h3>
         {(post.comments || []).length === 0 ? (
           <div className="card p-8 text-center">
             <MessageCircle size={28} className="text-white/20 mx-auto mb-2" />
@@ -172,7 +172,7 @@ export default function PostDetailPage() {
               )}
               <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-2 mb-1 flex-wrap">
-                  <span className="font-semibold text-sm">{c.user?.name || 'User'}</span>
+                  <span className="font-semibold text-sm text-slate-900 dark:text-white">{c.user?.name || 'User'}</span>
                   <span className="text-xs text-white/30">{formatDistanceToNow(new Date(c.createdAt))}</span>
                 </div>
                 <p className="text-sm text-white/70 leading-relaxed">{c.content}</p>

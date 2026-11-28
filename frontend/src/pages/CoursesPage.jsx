@@ -102,12 +102,12 @@ function CourseCard({ course, progress, index = 0, onOpen }) {
 
       {/* Body */}
       <div className="p-4">
-        <h3 className="font-head font-bold text-sm leading-snug mb-1 line-clamp-2 group-hover:text-accent transition-colors">
+        <h3 className="font-head font-bold text-sm leading-snug mb-1 line-clamp-2 group-hover:text-accent transition-colors text-slate-900 dark:text-white">
           {course.title}
         </h3>
-        <p className="text-xs text-white/40 mb-2">{course.instructor?.name || 'Instructor'}</p>
+        <p className="text-xs text-slate-500 dark:text-white/40 mb-2">{course.instructor?.name || 'Instructor'}</p>
 
-        <div className="flex items-center gap-3 text-xs text-white/30 mb-3">
+        <div className="flex items-center gap-3 text-xs text-slate-400 dark:text-white/30 mb-3">
           <span className="flex items-center gap-1"><Clock size={11} />{course.duration || '—'}</span>
           <span className="flex items-center gap-1"><Users size={11} />{formatNumber(course.totalStudents || 0)}</span>
           <span className="flex items-center gap-1 text-amber-400"><Star size={11} fill="currentColor" />{course.rating?.toFixed(1) || '0.0'}</span>
@@ -117,7 +117,7 @@ function CourseCard({ course, progress, index = 0, onOpen }) {
         {enrolled ? (
           <div>
             <div className="flex justify-between text-xs mb-1.5">
-              <span className="text-white/40">Progress</span>
+              <span className="text-slate-500 dark:text-white/40">Progress</span>
               <span className="font-semibold text-accent">{pct}%</span>
             </div>
             <ProgressBar value={pct} height="h-1.5" />
@@ -178,7 +178,7 @@ function CourseModal({ course, progress, onClose }) {
       onClick={onClose}
     >
       <motion.div
-        className="bg-bg3 border border-white/[0.12] rounded-3xl w-full max-w-2xl max-h-[90vh] overflow-y-auto shadow-2xl"
+        className="bg-bg3 dark:bg-bg3 bg-white border border-slate-200 dark:border-slate-200 dark:border-white/[0.12] rounded-3xl w-full max-w-2xl max-h-[90vh] overflow-y-auto shadow-2xl"
         initial={{ scale: 0.9, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
         exit={{ scale: 0.9, opacity: 0 }}
@@ -211,7 +211,7 @@ function CourseModal({ course, progress, onClose }) {
             <span className="flex items-center gap-1 text-amber-400"><Star size={12} fill="currentColor" />{course.rating?.toFixed(1)}</span>
           </div>
 
-          <p className="text-white/60 text-sm leading-relaxed mb-5">{course.description}</p>
+          <p className="text-slate-600 dark:text-white/60 text-sm leading-relaxed mb-5">{course.description}</p>
 
           {/* Tags */}
           {course.tags?.length > 0 && (
@@ -224,7 +224,7 @@ function CourseModal({ course, progress, onClose }) {
           {enrolled && (
             <div className="mb-5 p-4 rounded-2xl" style={{ background: 'rgba(91,106,245,0.08)', border: '1px solid rgba(91,106,245,0.2)' }}>
               <div className="flex justify-between text-sm mb-2">
-                <span className="text-white/60">Your Progress</span>
+                <span className="text-slate-600 dark:text-white/60">Your Progress</span>
                 <span className="font-bold text-accent">{pct}%</span>
               </div>
               <ProgressBar value={pct} height="h-2" />
@@ -259,7 +259,7 @@ function CourseModal({ course, progress, onClose }) {
               </>
             )}
           </div>
-          <p className="text-xs text-white/30 text-center mt-3">30-day money-back guarantee · Lifetime access</p>
+          <p className="text-xs text-slate-400 dark:text-white/30 text-center mt-3">30-day money-back guarantee · Lifetime access</p>
         </div>
       </motion.div>
     </motion.div>
@@ -307,8 +307,8 @@ export default function CoursesPage() {
       {/* Page header */}
       <div className="flex items-center justify-between mb-6 flex-wrap gap-4">
         <div>
-          <h2 className="font-head font-bold text-2xl">All Courses</h2>
-          <p className="text-white/40 text-sm mt-0.5">{total > 0 ? `${total} courses available` : 'Explore our catalog'}</p>
+          <h2 className="font-head font-bold text-2xl text-slate-900 dark:text-white">All Courses</h2>
+          <p className="text-slate-500 dark:text-white/40 text-sm mt-0.5">{total > 0 ? `${total} courses available` : 'Explore our catalog'}</p>
         </div>
         <button onClick={() => navigate('/cart')} className="btn btn-ghost relative">
           <ShoppingCart size={16} />
@@ -323,10 +323,10 @@ export default function CoursesPage() {
 
       {/* Search + Controls */}
       <div className="flex flex-wrap gap-3 mb-4">
-        <div className="flex items-center gap-2 flex-1 min-w-[200px] bg-white/[0.04] border border-white/[0.12] rounded-xl px-4">
-          <Search size={15} className="text-white/30 flex-shrink-0" />
+        <div className="flex items-center gap-2 flex-1 min-w-[200px] bg-black/[0.03] dark:bg-black/[0.04] dark:bg-white/[0.04] border border-slate-200 dark:border-slate-200 dark:border-white/[0.12] rounded-xl px-4">
+          <Search size={15} className="text-slate-400 dark:text-white/30 flex-shrink-0" />
           <input
-            className="bg-transparent outline-none text-sm text-white placeholder-white/20 py-2.5 w-full"
+            className="bg-transparent outline-none text-sm text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-white/20 py-2.5 w-full"
             placeholder="Search courses, instructors, topics..."
             value={search} onChange={e => { setSearch(e.target.value); setPage(1); }}
           />
@@ -337,11 +337,11 @@ export default function CoursesPage() {
           value={sort} onChange={e => setSort(e.target.value)}
           style={{ appearance: 'none', paddingRight: 36 }}
         >
-          {SORTS.map(s => <option key={s.value} value={s.value} style={{ background: '#0c0c18' }}>{s.label}</option>)}
+          {SORTS.map(s => <option key={s.value} value={s.value}>{s.label}</option>)}
         </select>
-        <div className="flex gap-1 bg-white/[0.04] border border-white/[0.08] rounded-xl p-1">
-          <button onClick={() => setView('grid')} className={`p-2 rounded-lg transition-colors ${view === 'grid' ? 'bg-accent text-white' : 'text-white/40 hover:text-white'}`}><Grid size={15} /></button>
-          <button onClick={() => setView('list')} className={`p-2 rounded-lg transition-colors ${view === 'list' ? 'bg-accent text-white' : 'text-white/40 hover:text-white'}`}><List size={15} /></button>
+        <div className="flex gap-1 bg-black/[0.03] dark:bg-black/[0.04] dark:bg-white/[0.04] border border-slate-200 dark:border-slate-200 dark:border-white/[0.08] rounded-xl p-1">
+          <button onClick={() => setView('grid')} className={`p-2 rounded-lg transition-colors ${view === 'grid' ? 'bg-accent text-white' : 'text-slate-400 dark:text-white/40 hover:text-slate-700 dark:hover:text-white'}`}><Grid size={15} /></button>
+          <button onClick={() => setView('list')} className={`p-2 rounded-lg transition-colors ${view === 'list' ? 'bg-accent text-white' : 'text-slate-400 dark:text-white/40 hover:text-slate-700 dark:hover:text-white'}`}><List size={15} /></button>
         </div>
       </div>
 
@@ -360,7 +360,7 @@ export default function CoursesPage() {
 
       {hasFilters && (
         <div className="flex items-center gap-2 mb-4">
-          <span className="text-xs text-white/40">{total} result{total !== 1 ? 's' : ''}</span>
+          <span className="text-xs text-slate-500 dark:text-white/40">{total} result{total !== 1 ? 's' : ''}</span>
           <button onClick={clearFilters} className="flex items-center gap-1 text-xs text-red-400 hover:text-red-300"><X size={11} /> Clear filters</button>
         </div>
       )}

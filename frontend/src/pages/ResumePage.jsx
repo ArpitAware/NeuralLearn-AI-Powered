@@ -61,8 +61,8 @@ export default function ResumePage() {
       {/* Toolbar */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-6 gap-3">
         <div>
-          <h2 className="font-head font-bold text-2xl">Resume Builder</h2>
-          <p className="text-white/40 text-sm mt-0.5">Build a professional resume — export as PDF</p>
+          <h2 className="font-head font-bold text-2xl text-slate-900 dark:text-white">Resume Builder</h2>
+          <p className="text-slate-500 dark:text-white/40 text-sm mt-0.5">Build a professional resume — export as PDF</p>
         </div>
         <div className="flex gap-2">
           <button onClick={() => setTab('preview')} className="btn btn-ghost btn-sm"><Eye size={14} /> Preview</button>
@@ -72,7 +72,7 @@ export default function ResumePage() {
       </div>
 
       {/* Tabs */}
-      <div className="flex gap-1 bg-white/[0.03] rounded-2xl p-1 mb-6 overflow-x-auto scrollbar-hide">
+      <div className="flex gap-1 bg-slate-100 dark:bg-white/[0.03] rounded-2xl p-1 mb-6 overflow-x-auto scrollbar-hide">
         {TABS.map(t => (
           <button key={t.id} onClick={() => setTab(t.id)} className={`tab flex items-center gap-1.5 flex-shrink-0 ${tab === t.id ? 'active' : ''}`}>
             <t.icon size={13} />{t.label}
@@ -83,7 +83,7 @@ export default function ResumePage() {
       {/* Personal */}
       {tab === 'personal' && (
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="card p-6 space-y-4">
-          <h3 className="font-head font-bold text-base mb-2">Personal Information</h3>
+          <h3 className="font-head font-bold text-base mb-2 text-slate-900 dark:text-white">Personal Information</h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <Input label="Full Name" value={user?.name || ''} readOnly placeholder="Your name" />
             <Input label="Email" value={user?.email || ''} readOnly placeholder="Email" />
@@ -131,7 +131,7 @@ export default function ResumePage() {
       {/* Skills */}
       {tab === 'skills' && (
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="card p-6">
-          <h3 className="font-head font-bold text-base mb-4">Skills</h3>
+          <h3 className="font-head font-bold text-base mb-4 text-slate-900 dark:text-white">Skills</h3>
           <div className="flex gap-2 mb-5">
             <input className="input flex-1" placeholder="Add a skill (press Enter)..." value={newSkill}
               onChange={e => setNewSkill(e.target.value)} onKeyDown={e => e.key === 'Enter' && addSkill()} />
@@ -151,7 +151,7 @@ export default function ResumePage() {
       {/* Links */}
       {tab === 'links' && (
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="card p-6 space-y-4">
-          <h3 className="font-head font-bold text-base mb-2">Social Links</h3>
+          <h3 className="font-head font-bold text-base mb-2 text-slate-900 dark:text-white">Social Links</h3>
           {[['github', 'GitHub URL', 'github.com/username'], ['linkedin', 'LinkedIn URL', 'linkedin.com/in/username'], ['portfolio', 'Portfolio URL', 'yoursite.com']].map(([k, l, p]) => (
             <Input key={k} label={l} value={resume.links?.[k] || ''} onChange={e => setResume(prev => ({ ...prev, links: { ...prev.links, [k]: e.target.value } }))} placeholder={p} />
           ))}

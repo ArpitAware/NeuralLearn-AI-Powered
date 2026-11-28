@@ -27,14 +27,14 @@ const VALUES = [
 
 export default function AboutPage() {
   return (
-    <div className="min-h-screen bg-bg overflow-x-hidden">
+    <div className="min-h-screen bg-white dark:bg-bg overflow-x-hidden">
 
       {/* Fixed Nav */}
-      <div className="fixed top-0 left-0 right-0 z-50 px-6 py-4 bg-bg/90 backdrop-blur-xl border-b border-white/[0.06]">
+      <div className="fixed top-0 left-0 right-0 z-50 px-6 py-4 bg-bg/90 backdrop-blur-xl border-b border-slate-200 dark:border-white/[0.06]">
         <div className="max-w-7xl mx-auto flex items-center justify-between">
           <Link to="/" className="flex items-center gap-2.5">
             <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-accent to-accent2 flex items-center justify-center font-head font-black text-white text-sm">N</div>
-            <span className="font-head font-bold text-white tracking-tight">NeuralLearn</span>
+            <span className="font-head font-bold text-slate-900 dark:text-white tracking-tight">NeuralLearn</span>
           </Link>
           <div className="flex items-center gap-3">
             <Link to="/" className="btn btn-ghost btn-sm">← Back to Home</Link>
@@ -60,8 +60,8 @@ export default function AboutPage() {
           </motion.div>
           <motion.h1
             initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}
-            className="font-head font-black text-5xl md:text-6xl tracking-tight mb-6"
-            style={{ color: '#f0f0ff' }}
+            className="font-head font-black text-5xl md:text-6xl tracking-tight mb-6 text-slate-900 dark:text-[#f0f0ff]"
+            className="text-slate-900 dark:text-[#f0f0ff]"
           >
             Building the future<br /><span className="grad-text">of learning</span>
           </motion.h1>
@@ -76,7 +76,7 @@ export default function AboutPage() {
       </section>
 
       {/* Stats Band */}
-      <section className="py-12 border-y border-white/[0.06]"
+      <section className="py-12 border-y border-slate-200 dark:border-white/[0.06]"
         style={{ background: 'linear-gradient(90deg,rgba(91,106,245,0.04),rgba(124,58,237,0.06),rgba(6,182,212,0.04))' }}>
         <div className="max-w-5xl mx-auto px-6 grid grid-cols-3 sm:flex sm:flex-wrap justify-center gap-5 sm:gap-14 md:gap-16">
           {[['50K+','Students'],['200+','Courses'],['87%','Job Rate'],['1,000+','Hiring Partners'],['4.9★','Rating']].map(([v, l]) => (
@@ -94,7 +94,7 @@ export default function AboutPage() {
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-accent/10 border border-accent/20 text-accent text-xs font-semibold uppercase tracking-widest mb-5">
             Meet the Founder
           </div>
-          <h2 className="font-head font-black text-4xl md:text-5xl tracking-tight" style={{ color: '#f0f0ff' }}>
+          <h2 className="font-head font-black text-4xl md:text-5xl tracking-tight text-slate-900 dark:text-[#f0f0ff]" className="text-slate-900 dark:text-[#f0f0ff]">
             The person behind<br /><span className="grad-text">NeuralLearn</span>
           </h2>
         </div>
@@ -142,7 +142,7 @@ export default function AboutPage() {
           {/* Bio */}
           <div className="space-y-6">
             <div>
-              <h3 className="font-head font-black text-4xl mb-1" style={{ color: '#f0f0ff' }}>Arpit Aware</h3>
+              <h3 className="font-head font-black text-4xl mb-1" className="text-slate-900 dark:text-[#f0f0ff]">Arpit Aware</h3>
               <p className="text-accent font-semibold text-lg">Founder, CEO & Lead Developer</p>
             </div>
 
@@ -152,7 +152,7 @@ export default function AboutPage() {
               ))}
             </div>
 
-            <div className="space-y-4 text-white/60 text-base leading-relaxed">
+            <div className="space-y-4 text-slate-600 dark:text-white/60 text-base leading-relaxed">
               <p>
                 Hi! I am Arpit, a passionate full-stack developer from India with a deep love for building
                 products that make a real difference. I created NeuralLearn because I experienced firsthand
@@ -174,7 +174,7 @@ export default function AboutPage() {
               {[['5+','Years Coding'],['15+','Projects Built'],['50K+','Students Helped']].map(([v, l]) => (
                 <div key={l} className="card p-4 text-center" style={{ borderColor: 'rgba(91,106,245,0.15)' }}>
                   <p className="font-head font-black text-2xl text-accent">{v}</p>
-                  <p className="text-xs text-white/40 mt-1">{l}</p>
+                  <p className="text-xs text-slate-500 dark:text-white/40 mt-1">{l}</p>
                 </div>
               ))}
             </div>
@@ -202,7 +202,7 @@ export default function AboutPage() {
       <section className="py-20 px-6" style={{ background: 'linear-gradient(180deg,transparent,rgba(91,106,245,0.04),transparent)' }}>
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-14">
-            <h2 className="font-head font-black text-4xl tracking-tight" style={{ color: '#f0f0ff' }}>Our Values</h2>
+            <h2 className="font-head font-black text-4xl tracking-tight text-slate-900 dark:text-[#f0f0ff]" className="text-slate-900 dark:text-[#f0f0ff]">Our Values</h2>
             <p className="text-white/40 mt-3">What drives every decision we make at NeuralLearn</p>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -228,7 +228,7 @@ export default function AboutPage() {
       {/* Timeline */}
       <section className="py-20 px-6 max-w-4xl mx-auto">
         <div className="text-center mb-14">
-          <h2 className="font-head font-black text-4xl tracking-tight" style={{ color: '#f0f0ff' }}>Our Journey</h2>
+          <h2 className="font-head font-black text-4xl tracking-tight text-slate-900 dark:text-[#f0f0ff]" className="text-slate-900 dark:text-[#f0f0ff]">Our Journey</h2>
         </div>
         <div className="relative">
           <div className="absolute left-4 md:left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-accent/50 via-accent2/30 to-transparent" />
@@ -260,7 +260,7 @@ export default function AboutPage() {
           initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
           className="text-center relative z-10 max-w-xl mx-auto"
         >
-          <h2 className="font-head font-black text-4xl tracking-tight mb-4" style={{ color: '#f0f0ff' }}>
+          <h2 className="font-head font-black text-4xl tracking-tight mb-4" className="text-slate-900 dark:text-[#f0f0ff]">
             Join our mission
           </h2>
           <p className="text-white/40 mb-8">Be part of the learning revolution. Start your journey today.</p>
@@ -281,7 +281,7 @@ export default function AboutPage() {
       </section>
 
       {/* Footer */}
-      <footer className="border-t border-white/[0.06] py-8 px-6 text-center text-white/20 text-sm">
+      <footer className="border-t border-slate-200 dark:border-white/[0.06] py-8 px-6 text-center text-white/20 text-sm">
         © 2025 NeuralLearn — Built by Arpit Aware
       </footer>
     </div>

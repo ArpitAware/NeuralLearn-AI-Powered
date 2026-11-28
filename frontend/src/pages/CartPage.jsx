@@ -133,7 +133,7 @@ export default function CartPage() {
     return (
       <div className="flex flex-col items-center justify-center py-24 text-center">
         <div className="text-6xl mb-4">🛒</div>
-        <h3 className="font-head font-bold text-xl mb-2">Your cart is empty</h3>
+        <h3 className="font-head font-bold text-xl mb-2 text-slate-900 dark:text-white">Your cart is empty</h3>
         <p className="text-white/40 text-sm mb-6">Browse courses and add them to get started.</p>
         <Link to="/courses" className="btn btn-primary btn-sm">
           Browse Courses <ArrowRight size={14} />
@@ -146,7 +146,7 @@ export default function CartPage() {
     <div className="pb-10">
       <div className="flex items-center justify-between mb-6 flex-wrap gap-3">
         <div>
-          <h2 className="font-head font-bold text-2xl">Shopping Cart</h2>
+          <h2 className="font-head font-bold text-2xl text-slate-900 dark:text-white">Shopping Cart</h2>
           <p className="text-white/40 text-sm mt-0.5">
             {cartItems.length} course{cartItems.length > 1 ? 's' : ''} in your cart
           </p>
@@ -178,7 +178,7 @@ export default function CartPage() {
                     </div>
                 }
                 <div className="flex-1 min-w-0">
-                  <h4 className="font-head font-bold text-sm line-clamp-2 mb-1">{course.title}</h4>
+                  <h4 className="font-head font-bold text-sm line-clamp-2 mb-1 text-slate-900 dark:text-white">{course.title}</h4>
                   <p className="text-white/40 text-xs mb-2">{course.instructor?.name || 'Instructor'}</p>
                   <div className="flex items-center gap-2 flex-wrap">
                     {course.category && <span className="badge badge-blue text-[9px]">{course.category}</span>}
@@ -207,21 +207,21 @@ export default function CartPage() {
         {/* Order Summary */}
         <div className="space-y-4">
           <div className="card p-6">
-            <h3 className="font-head font-bold text-base mb-5">Order Summary</h3>
+            <h3 className="font-head font-bold text-base mb-5 text-slate-900 dark:text-white">Order Summary</h3>
 
             <div className="space-y-3 mb-5">
-              <div className="flex justify-between text-sm">
-                <span className="text-white/60">Subtotal ({cartItems.length} courses)</span>
+              <div className="flex justify-between text-sm text-slate-700 dark:text-inherit">
+                <span className="text-slate-600 dark:text-white/60">Subtotal ({cartItems.length} courses)</span>
                 <span className="font-semibold">₹{total.toFixed(2)}</span>
               </div>
               {discount > 0 && (
-                <div className="flex justify-between text-sm">
+                <div className="flex justify-between text-sm text-slate-700 dark:text-inherit">
                   <span className="text-emerald-400">Coupon Discount</span>
                   <span className="text-emerald-400 font-semibold">-${discount.toFixed(2)}</span>
                 </div>
               )}
-              <div className="border-t border-white/[0.08] pt-3 flex justify-between">
-                <span className="font-head font-bold">Total</span>
+              <div className="border-t border-slate-200 dark:border-white/[0.08] pt-3 flex justify-between">
+                <span className="font-head font-bold text-slate-900 dark:text-white">Total</span>
                 <span className="font-head font-black text-2xl text-accent">₹{finalAmt.toFixed(2)}</span>
               </div>
             </div>
@@ -263,9 +263,9 @@ export default function CartPage() {
             </button>
 
             <div className="flex items-center justify-center gap-4 mt-4">
-              <span className="flex items-center gap-1.5 text-white/30 text-xs"><Lock size={10} /> Secure</span>
-              <span className="text-white/10">|</span>
-              <span className="flex items-center gap-1.5 text-white/30 text-xs"><CheckCircle2 size={10} /> 30-day refund</span>
+              <span className="flex items-center gap-1.5 text-slate-400 dark:text-white/30 text-xs"><Lock size={10} /> Secure</span>
+              <span className="text-slate-300 dark:text-white/10">|</span>
+              <span className="flex items-center gap-1.5 text-slate-400 dark:text-white/30 text-xs"><CheckCircle2 size={10} /> 30-day refund</span>
             </div>
 
             <div className="mt-4 p-3 rounded-xl bg-amber-500/[0.08] border border-amber-500/20">
@@ -278,7 +278,7 @@ export default function CartPage() {
           </div>
 
           <div className="card p-5">
-            <h4 className="font-head font-bold text-sm mb-3">What you get</h4>
+            <h4 className="font-head font-bold text-sm mb-3 text-slate-900 dark:text-white">What you get</h4>
             <div className="space-y-2">
               {['Lifetime course access','Certificate of completion','Downloadable resources','AI assistant support','Community access'].map(item => (
                 <div key={item} className="flex items-center gap-2 text-xs text-white/50">

@@ -4,7 +4,7 @@ import { Home, ArrowLeft } from 'lucide-react';
 
 export default function NotFoundPage() {
   return (
-    <div className="min-h-screen bg-bg flex items-center justify-center p-6 relative overflow-hidden">
+    <div className="min-h-screen bg-white dark:bg-bg flex items-center justify-center p-6 relative overflow-hidden">
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute w-96 h-96 rounded-full bg-accent/8 blur-3xl top-0 right-0 animate-blob" />
         <div className="absolute w-80 h-80 rounded-full bg-accent2/8 blur-3xl bottom-10 left-0 animate-blob" style={{ animationDelay: '-3s' }} />
@@ -25,8 +25,8 @@ export default function NotFoundPage() {
           🌌
         </motion.div>
         <h1 className="font-head font-black text-8xl grad-text mb-4">404</h1>
-        <h2 className="font-head font-bold text-2xl mb-3">Page Not Found</h2>
-        <p className="text-white/40 text-base mb-10 max-w-sm mx-auto">
+        <h2 className="font-head font-bold text-2xl mb-3 text-slate-900 dark:text-white">Page Not Found</h2>
+        <p className="text-slate-500 dark:text-white/40 text-base mb-10 max-w-sm mx-auto">
           Looks like this page drifted into the void. Let's get you back on track.
         </p>
         <div className="flex flex-wrap gap-3 justify-center">

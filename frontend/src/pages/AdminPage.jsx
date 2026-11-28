@@ -83,7 +83,7 @@ export default function AdminPage() {
       </div>
 
       {/* Tab bar */}
-      <div className="flex gap-1 bg-white/[0.03] rounded-2xl p-1 mb-6 w-fit">
+      <div className="flex gap-1 bg-slate-100 dark:bg-white/[0.03] rounded-2xl p-1 mb-6 w-fit">
         {TABS.map(t => (
           <button key={t.id} onClick={() => setTab(t.id)} className={`tab flex items-center gap-1.5 ${tab === t.id ? 'active' : ''}`}>
             <t.icon size={14} />{t.label}
@@ -105,7 +105,7 @@ export default function AdminPage() {
                       initial={{ height: 0 }}
                       animate={{ height: v > 0 ? `${(v / maxRevenue) * 150}px` : '4px' }}
                       transition={{ delay: i * 0.06, duration: 0.8, ease: [0.4, 0, 0.2, 1] }}
-                      className={`w-full rounded-t-lg ${v > 0 ? 'bg-gradient-to-t from-accent to-accent3' : 'bg-white/[0.06]'}`}
+                      className={`w-full rounded-t-lg ${v > 0 ? 'bg-gradient-to-t from-accent to-accent3' : 'bg-black/[0.04] dark:bg-white/[0.06]'}`}
                     />
                     <span className="text-[9px] text-white/30">{(analytics.months || [])[i]?.slice(0, 1)}</span>
                   </div>
@@ -125,7 +125,7 @@ export default function AdminPage() {
                         initial={{ height: 0 }}
                         animate={{ height: v > 0 ? `${(v / maxE) * 150}px` : '4px' }}
                         transition={{ delay: i * 0.06, duration: 0.8, ease: [0.4, 0, 0.2, 1] }}
-                        className={`w-full rounded-t-lg ${v > 0 ? 'bg-gradient-to-t from-accent2 to-violet-400' : 'bg-white/[0.06]'}`}
+                        className={`w-full rounded-t-lg ${v > 0 ? 'bg-gradient-to-t from-accent2 to-violet-400' : 'bg-black/[0.04] dark:bg-white/[0.06]'}`}
                       />
                       <span className="text-[9px] text-white/30">{(analytics.months || [])[i]?.slice(0, 1)}</span>
                     </div>
@@ -148,7 +148,7 @@ export default function AdminPage() {
                     <div className="flex-1 min-w-0">
                       <p className="text-sm font-semibold truncate mb-1">{c.title}</p>
                       <div className="flex items-center gap-3">
-                        <div className="flex-1 h-1.5 bg-white/[0.06] rounded-full overflow-hidden">
+                        <div className="flex-1 h-1.5 bg-black/[0.04] dark:bg-white/[0.06] rounded-full overflow-hidden">
                           <motion.div
                             initial={{ width: 0 }}
                             animate={{ width: `${(c.totalStudents / maxStudents) * 100}%` }}
@@ -171,7 +171,7 @@ export default function AdminPage() {
             <SectionHeader title="Recent Signups" />
             <div className="space-y-2 overflow-x-auto">
               {(analytics.recentUsers || []).map((u) => (
-                <div key={u._id} className="flex items-center gap-3 py-2 border-b border-white/[0.04] last:border-0">
+                <div key={u._id} className="flex items-center gap-3 py-2 border-b border-slate-100 dark:border-white/[0.04] last:border-0">
                   {u.avatar ? (
                     <img src={u.avatar} alt="" className="w-8 h-8 rounded-full object-cover flex-shrink-0" />
                   ) : (

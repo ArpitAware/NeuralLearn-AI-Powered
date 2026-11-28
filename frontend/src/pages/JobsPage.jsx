@@ -38,16 +38,16 @@ export default function JobsPage() {
     <div className="pb-8">
       {/* Header */}
       <div className="mb-6">
-        <h2 className="font-head font-bold text-2xl mb-1 grad-text">Job Portal</h2>
+        <h2 className="font-head font-bold text-2xl mb-1 grad-text text-slate-900 dark:text-white">Job Portal</h2>
         <p className="text-white/40 text-sm">Opportunities matched to your NeuralLearn skills</p>
       </div>
 
       {/* Filters */}
       <div className="flex flex-wrap gap-3 mb-6">
-        <div className="flex items-center gap-2 flex-1 min-w-[200px] bg-white/[0.04] border border-white/[0.12] rounded-xl px-4">
+        <div className="flex items-center gap-2 flex-1 min-w-[200px] bg-black/[0.04] dark:bg-white/[0.04] border border-slate-200 dark:border-white/[0.12] rounded-xl px-4">
           <Search size={15} className="text-white/30 flex-shrink-0" />
           <input
-            className="bg-transparent outline-none text-sm text-white placeholder-white/20 py-2.5 flex-1"
+            className="bg-transparent outline-none text-sm text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-white/20 py-2.5 flex-1"
             placeholder="Search jobs or companies..."
             value={search} onChange={e => setSearch(e.target.value)}
           />
@@ -73,13 +73,13 @@ export default function JobsPage() {
                 onClick={() => setSelected(selected === job._id ? null : job._id)}
               >
                 <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-white/[0.06] to-white/[0.02] border border-white/[0.08] flex items-center justify-center text-2xl flex-shrink-0">
+                  <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-white/[0.06] to-white/[0.02] border border-slate-200 dark:border-white/[0.08] flex items-center justify-center text-2xl flex-shrink-0">
                     {LOGO_MAP[job.company] || '🏢'}
                   </div>
                   <div className="flex-1 min-w-0">
                     <div className="flex items-start justify-between gap-2">
                       <div>
-                        <h3 className="font-head font-bold text-base leading-tight">{job.title}</h3>
+                        <h3 className="font-head font-bold text-base leading-tight text-slate-900 dark:text-white">{job.title}</h3>
                         <p className="text-white/50 text-sm">{job.company}</p>
                       </div>
                       <Badge variant={typeColors[job.type]?.replace('badge-', '') || 'blue'}>{job.type}</Badge>
@@ -101,7 +101,7 @@ export default function JobsPage() {
                   <motion.div
                     initial={{ opacity: 0, height: 0 }}
                     animate={{ opacity: 1, height: 'auto' }}
-                    className="mt-4 pt-4 border-t border-white/[0.06]"
+                    className="mt-4 pt-4 border-t border-slate-200 dark:border-white/[0.06]"
                   >
                     <p className="text-sm text-white/60 leading-relaxed mb-4">{job.description}</p>
                     {job.requirements?.length > 0 && (

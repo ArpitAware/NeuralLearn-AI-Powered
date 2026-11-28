@@ -75,7 +75,7 @@ export default function ProgressPage() {
           <div className="flex items-end gap-2 h-40 mt-2">
             {weeklyActivity.map((h, i) => (
               <div key={i} className="flex-1 flex flex-col items-center gap-2">
-                <span className="text-xs text-white/30">{h}h</span>
+                <span className="text-xs text-slate-400 dark:text-white/30">{h}h</span>
                 <motion.div
                   initial={{ height: 0 }}
                   animate={{ height: `${(h / maxH) * 110}px` }}
@@ -83,7 +83,7 @@ export default function ProgressPage() {
                   className="w-full rounded-t-lg bg-gradient-to-t from-accent to-accent3"
                   style={{ minHeight: 4 }}
                 />
-                <span className="text-[10px] text-white/30">{days[i]}</span>
+                <span className="text-[10px] text-slate-400 dark:text-white/30">{days[i]}</span>
               </div>
             ))}
           </div>
@@ -95,7 +95,7 @@ export default function ProgressPage() {
           {skills.length === 0 ? (
             <div className="flex flex-col items-center justify-center py-10 text-center">
               <div className="text-4xl mb-3">📊</div>
-              <p className="text-white/40 text-sm">No skills tracked yet.</p>
+              <p className="text-slate-500 dark:text-white/40 text-sm">No skills tracked yet.</p>
               <p className="text-white/25 text-xs mt-1">Enroll in courses to see your skill progress here.</p>
             </div>
           ) : (
@@ -103,7 +103,7 @@ export default function ProgressPage() {
               {skills.map((s, i) => (
                 <motion.div key={s.name} initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.08 }}>
                   <div className="flex justify-between text-xs mb-1.5">
-                    <span className="text-white/70">{s.name}</span>
+                    <span className="text-slate-700 dark:text-white/70">{s.name}</span>
                     <span className="font-semibold text-accent">{s.pct}%</span>
                   </div>
                   <ProgressBar value={s.pct} height="h-2" />
@@ -120,7 +120,7 @@ export default function ProgressPage() {
         {progresses.length === 0 ? (
           <div className="card p-10 text-center">
             <div className="text-4xl mb-3">📚</div>
-            <p className="text-white/40 text-sm">Enroll in courses to track your progress</p>
+            <p className="text-slate-500 dark:text-white/40 text-sm">Enroll in courses to track your progress</p>
           </div>
         ) : (
           <div className="space-y-3">
@@ -143,7 +143,7 @@ export default function ProgressPage() {
                     </span>
                   </div>
                   <ProgressBar value={p.progressPercent} height="h-2" className="mb-1.5" />
-                  <div className="flex justify-between text-[11px] text-white/30">
+                  <div className="flex justify-between text-[11px] text-slate-400 dark:text-white/30">
                     <span>{p.course?.category}</span>
                     <span>{Math.round((p.timeSpent || 0) / 3600)}h spent</span>
                   </div>

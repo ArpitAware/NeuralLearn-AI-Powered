@@ -30,7 +30,7 @@ export default function WishlistPage() {
         >
           <div className="text-7xl mb-4">💔</div>
         </motion.div>
-        <h3 className="font-head font-bold text-xl mb-2">Your wishlist is empty</h3>
+        <h3 className="font-head font-bold text-xl mb-2 text-slate-900 dark:text-white">Your wishlist is empty</h3>
         <p className="text-white/40 text-sm mb-6 max-w-xs">
           Browse courses and tap the ❤️ button to save them here for later.
         </p>
@@ -46,7 +46,7 @@ export default function WishlistPage() {
       {/* Header */}
       <div className="flex items-center justify-between mb-6 flex-wrap gap-3">
         <div>
-          <h2 className="font-head font-bold text-2xl flex items-center gap-2">
+          <h2 className="font-head font-bold text-2xl flex items-center gap-2 text-slate-900 dark:text-white">
             <Heart size={22} className="text-red-400" fill="currentColor" />
             Wishlist
           </h2>
@@ -121,7 +121,7 @@ export default function WishlistPage() {
                 {/* Body */}
                 <div className="p-4">
                   <h3
-                    className="font-head font-bold text-sm leading-snug mb-1 line-clamp-2 cursor-pointer hover:text-accent transition-colors"
+                    className="font-head font-bold text-sm leading-snug mb-1 line-clamp-2 cursor-pointer hover:text-accent transition-colors text-slate-900 dark:text-white"
                     onClick={() => navigate(`/courses/${course.slug}`)}
                   >
                     {course.title}
@@ -181,7 +181,7 @@ export default function WishlistPage() {
           <div className="flex items-center gap-3">
             <Heart size={20} className="text-red-400" fill="currentColor" />
             <div>
-              <p className="font-semibold text-sm">{wishlist.length} course{wishlist.length > 1 ? 's' : ''} saved</p>
+              <p className="font-semibold text-sm text-slate-900 dark:text-white">{wishlist.length} course{wishlist.length > 1 ? 's' : ''} saved</p>
               <p className="text-white/40 text-xs">
                 Total value: ₹{wishlist.reduce((s, c) => s + (c.price || 0), 0).toLocaleString('en-IN')}
               </p>
