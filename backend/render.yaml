@@ -1,25 +1,17 @@
 services:
   - type: web
-    name: spendwise-api
-    env: node
-    buildCommand: npm install
-    startCommand: npm start
+    name: neurallearn-api
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
     envVars:
-      - key: NODE_ENV
+      - key: PYTHON_VERSION
+        value: 3.11.0
+      - key: ENVIRONMENT
         value: production
-      - key: MONGO_URI
-        sync: false
-      - key: JWT_SECRET
-        sync: false
-      - key: JWT_EXPIRE
-        value: 7d
-      - key: JWT_REFRESH_SECRET
-        sync: false
-      - key: JWT_REFRESH_EXPIRE
-        value: 30d
-      - key: CLIENT_URL
-        sync: false
-      - key: RATE_LIMIT_WINDOW_MS
-        value: 900000
-      - key: RATE_LIMIT_MAX
-        value: 100
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        value: sqlite+aiosqlite:///./neurallearn.db
+      - key: CORS_ORIGINS
+        value: "https://neural-learn-ai-powered.vercel.app,http://localhost:5173,http://localhost:3000"
